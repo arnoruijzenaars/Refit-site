@@ -113,6 +113,10 @@ h2{font-size:clamp(30px,4.4vw,60px);font-weight:500;letter-spacing:-.04em;line-h
 .cfg{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,80px);margin-top:clamp(36px,5vw,64px);align-items:start}
 .view{position:sticky;top:88px;border:1px solid var(--rule);height:min(640px,calc(100vh - 120px));display:flex;flex-direction:column}
 .view .pic{flex:1;min-height:0}
+.vtog{display:flex;gap:6px;padding:12px;border-bottom:1px solid var(--rule)}
+.vtog button{font:inherit;font-size:13px;min-height:34px;padding:4px 12px;background:var(--paper);color:var(--ink);border:1px solid #bdbdbd;cursor:pointer;line-height:1.2}
+.vtog button:hover{border-color:var(--ink)}
+.vtog button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:500}
 .view svg{width:100%;height:100%;display:block}
 .view .meta{border-top:1px solid var(--rule);padding:14px 18px;display:flex;justify-content:space-between;gap:12px;font-size:13px}
 .view .meta span:last-child{color:var(--mute)}
@@ -144,7 +148,7 @@ h2{font-size:clamp(30px,4.4vw,60px);font-weight:500;letter-spacing:-.04em;line-h
 .how ol{list-style:none;counter-reset:s}
 .how li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;padding:10px 0;border-top:1px solid var(--rule);font-size:15px}
 .how li::before{content:counter(s);color:var(--mute);font-variant-numeric:tabular-nums}
-@media(max-width:900px){.cfg{grid-template-columns:1fr}.view{position:sticky;top:64px;z-index:10;background:var(--paper);height:clamp(210px,34vh,300px)}.view .meta{padding:8px 14px;font-size:12px}.row{grid-template-columns:1fr;gap:10px}.row h3{padding-top:0}}
+@media(max-width:900px){.cfg{grid-template-columns:1fr}.vtog{position:absolute;top:8px;left:10px;z-index:2;padding:0;border:0}.vtog button{min-height:32px;padding:3px 10px;font-size:12px}.view{position:sticky;top:64px;z-index:10;background:var(--paper);height:clamp(210px,34vh,300px)}.view .meta{padding:8px 14px;font-size:12px}.row{grid-template-columns:1fr;gap:10px}.row h3{padding-top:0}}
 
 /* trust */
 .three{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(36px,5vw,72px);border-top:1px solid var(--rule-strong)}
@@ -267,6 +271,7 @@ body.bar .proof{display:none}
   <p class="lead" data-t="cfgL"></p>
   <div class="cfg">
     <div class="view">
+      <div class="vtog" role="group" aria-label="View"><button type="button" data-g="view" data-v="side" data-t="vSide" aria-pressed="true">Side view</button><button type="button" data-g="view" data-v="under" data-t="vUnder" aria-pressed="false">From below</button></div>
       <div class="pic" id="pic"><svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><image href="img/r-zwart-kabel.png" x="193.8" y="-800" width="12.4" height="892" preserveAspectRatio="none"></image><image href="img/r-zwart-los.webp" x="90.75" y="91" width="218.5" height="324.9"></image></svg></div>
       <div class="meta"><span id="viewName">Cable colour black · 2 m · 2700 K</span><span data-t="capShort">Illustration</span></div>
     </div>
@@ -329,7 +334,7 @@ n1:"Samenstellen",n2:"Merken",n3:"Techniek",n4:"Vragen",order:"Bestellen",quote:
 h1:"Vervang je E27 fitting door integrated LED.",
 sub:"Refit is een integrated LED fitting die de E27 fitting in je bestaande of nieuwe verlichting vervangt. Je sluit hem aan op besturing zoals Casambi en DALI, en hij is leverbaar met verschillende drivers.",
 cta:"Stel je fitting samen",quoteLink:"Groot project? Vraag een offerte",
-cap:"Frama",capShort:"Illustratie",brH:"Deze merken werken al met Refit.",
+cap:"Frama",capShort:"Illustratie",vSide:"Zijaanzicht",vUnder:"Onderaanzicht",vAria:"Aanzicht",brH:"Deze merken werken al met Refit.",
 f1a:"Direct leverbaar uit voorraad in Nederland.",f1b:"",
 f2a:"Alleen voor verlichtingsmerken en verlichtingsprofessionals.",f2b:"",
 f3a:"Levering vanaf 10 stuks.",f3b:"",f4a:"Kies zelf kabelkleur, kabellengte, kleurtemperatuur, lichtsterkte en driver.",
@@ -365,7 +370,7 @@ n1:"Configure",n2:"Brands",n3:"Technical",n4:"Questions",order:"Order",quote:"Re
 h1:"Replace your E27 socket with integrated LED.",
 sub:"Refit is an integrated LED module that replaces the E27 socket in your existing or new lighting. Connect it to control systems such as Casambi and DALI. It is available with different drivers.",
 cta:"Configure your Refit",quoteLink:"Big project? Request a quote",
-cap:"Frama",capShort:"Illustration",brH:"These brands already work with Refit.",
+cap:"Frama",capShort:"Illustration",vSide:"Side view",vUnder:"From below",vAria:"View",brH:"These brands already work with Refit.",
 f1a:"Available right away from stock in the Netherlands.",f1b:"",
 f2a:"Only for lighting brands and lighting professionals.",f2b:"",
 f3a:"Delivery from 10 pieces.",f3b:"",f4a:"Choose your cable colour, cable length, colour temperature, light output and driver.",
@@ -398,7 +403,7 @@ proof:"Design proposal 2. Not a shop. Anything with a dotted line is an example 
 }};
 
 /* state */
-const S={lang:document.documentElement.lang==="en"?"en":"nl",color:"B",cable:"2",bulb:"N",k:"27",lm:"1",drv:"0",qty:10,how:false};
+const S={view:"side",lang:document.documentElement.lang==="en"?"en":"nl",color:"B",cable:"2",bulb:"N",k:"27",lm:"1",drv:"0",qty:10,how:false};
 const GROUPS=[
  ["color","gColor",[["W","white"],["B","black"]]],
  ["cable","gCable",[["2","2 m"],["5","5 m"],["X","cReq"]]],
@@ -440,7 +445,7 @@ function drawView(){
   uid=100;
   /* render of Erwin's 3D file: img/r-<kleur>-<los|bol>.webp, 8 px per mm, 1.9 svg units per mm; the cable continues upward from a 4 px strip */
   const drop={2:110,5:150,X:190}[S.cable],c=S.color==="W"?"wit":"zwart",b=S.bulb==="G"?"bol":"los",top=drop-19;
-  document.getElementById("pic").innerHTML=`<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><image href="img/r-${c}-kabel.png" x="193.8" y="-800" width="12.4" height="${top+801}" preserveAspectRatio="none"/><image href="img/r-${c}-${b}.webp" x="90.75" y="${top}" width="218.5" height="324.9"/></svg>`;
+  document.getElementById("pic").innerHTML=`<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><image href="img/r-${c}-kabel.png" x="193.8" y="-800" width="12.4" height="${top+801}" preserveAspectRatio="none"/><image href="img/r-${c}-${b}${S.view==="under"?"-onder":""}.webp" x="90.75" y="${top}" width="218.5" height="324.9"/></svg>`;
 }
 
 const t=k=>T[S.lang][k];
@@ -473,6 +478,8 @@ function render(){
   ["fo1l","fo2l","fo3l"].forEach(k=>{document.getElementById(k).innerHTML=t(k).map(x=>`<li>${x}</li>`).join("")});
   document.getElementById("how").classList.toggle("on",S.how);
   const q=document.getElementById("qty");if(document.activeElement!==q)q.value=S.qty;
+  document.querySelectorAll(".vtog button").forEach(b=>b.setAttribute("aria-pressed",String(S.view===b.dataset.v)));
+  document.querySelector(".vtog").setAttribute("aria-label",t("vAria"));
   drawView();
 }
 function setQty(n){S.qty=Math.max(10,Math.round(Number(n)||10));render()}
