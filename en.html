@@ -267,10 +267,7 @@ body.bar .proof{display:none}
   <p class="lead" data-t="cfgL"></p>
   <div class="cfg">
     <div class="view">
-      <div class="pic" id="pic"><svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><g transform="translate(200,0) scale(1.6)"><defs>
-<linearGradient id="g100a" x1="0" x2="1"><stop offset="0" stop-color="#f1f1f1"></stop><stop offset=".45" stop-color="#fff"></stop><stop offset="1" stop-color="#e4e4e4"></stop></linearGradient>
-<radialGradient id="g100b" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff"></stop><stop offset="1" stop-color="#e2e2e2"></stop></radialGradient>
-<linearGradient id="g100c" x1="0" x2="1"><stop offset="0" stop-color="#a9a9a9"></stop><stop offset=".3" stop-color="#f2f2f2"></stop><stop offset=".6" stop-color="#c4c4c4"></stop><stop offset="1" stop-color="#8e8e8e"></stop></linearGradient></defs><rect x="-1.6" y="-20" width="3.2" height="70" fill="#101010" stroke="#101010" stroke-width="0"></rect><rect x="-8" y="50" width="16" height="16" rx="3" fill="#101010" stroke="#101010" stroke-width="1.2"></rect><path d="M-28 110 Q-28 64 0 64 Q28 64 28 110 Z" fill="url(#g100c)" stroke="#101010" stroke-width="1.2"></path><rect x="-27" y="110" width="54" height="44" fill="url(#g100c)" stroke="#101010" stroke-width="1.2"></rect><line x1="-26" x2="26" y1="117" y2="117" stroke="#8f8f8f" stroke-width="1"></line><line x1="-26" x2="26" y1="124" y2="124" stroke="#8f8f8f" stroke-width="1"></line><line x1="-26" x2="26" y1="131" y2="131" stroke="#8f8f8f" stroke-width="1"></line><line x1="-26" x2="26" y1="138" y2="138" stroke="#8f8f8f" stroke-width="1"></line><line x1="-26" x2="26" y1="145" y2="145" stroke="#8f8f8f" stroke-width="1"></line><rect x="-31" y="150" width="62" height="20" rx="2" fill="url(#g100c)" stroke="#101010" stroke-width="1.2"></rect></g></svg></div>
+      <div class="pic" id="pic"><svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><image href="img/r-zwart-kabel.png" x="193.8" y="-800" width="12.4" height="892" preserveAspectRatio="none"></image><image href="img/r-zwart-los.webp" x="90.75" y="91" width="218.5" height="324.9"></image></svg></div>
       <div class="meta"><span id="viewName">Cable colour black · 2 m · 2700 K</span><span data-t="capShort">Illustration</span></div>
     </div>
     <div>
@@ -441,8 +438,9 @@ function drawStage(){
 }
 function drawView(){
   uid=100;
-  const drop={2:80,5:120,X:160}[S.cable];
-  document.getElementById("pic").innerHTML=`<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${lamp(200,drop,{color:S.color,bulb:S.bulb,s:1.6})}</svg>`;
+  /* render of Erwin's 3D file: img/r-<kleur>-<los|bol>.webp, 8 px per mm, 1.9 svg units per mm; the cable continues upward from a 4 px strip */
+  const drop={2:110,5:150,X:190}[S.cable],c=S.color==="W"?"wit":"zwart",b=S.bulb==="G"?"bol":"los",top=drop-19;
+  document.getElementById("pic").innerHTML=`<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><image href="img/r-${c}-kabel.png" x="193.8" y="-800" width="12.4" height="${top+801}" preserveAspectRatio="none"/><image href="img/r-${c}-${b}.webp" x="90.75" y="${top}" width="218.5" height="324.9"/></svg>`;
 }
 
 const t=k=>T[S.lang][k];
