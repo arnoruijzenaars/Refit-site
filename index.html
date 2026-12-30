@@ -144,7 +144,7 @@ h2{font-size:clamp(30px,4.4vw,60px);font-weight:500;letter-spacing:-.04em;line-h
 .how ol{list-style:none;counter-reset:s}
 .how li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;padding:10px 0;border-top:1px solid var(--rule);font-size:15px}
 .how li::before{content:counter(s);color:var(--mute);font-variant-numeric:tabular-nums}
-@media(max-width:900px){.cfg{grid-template-columns:1fr}.view{position:static;height:400px}.row{grid-template-columns:1fr;gap:10px}.row h3{padding-top:0}}
+@media(max-width:900px){.cfg{grid-template-columns:1fr}.view{position:sticky;top:64px;z-index:10;background:var(--paper);height:clamp(210px,34vh,300px)}.view .meta{padding:8px 14px;font-size:12px}.row{grid-template-columns:1fr;gap:10px}.row h3{padding-top:0}}
 
 /* trust */
 .three{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(36px,5vw,72px);border-top:1px solid var(--rule-strong)}
@@ -492,7 +492,7 @@ document.addEventListener("click",e=>{
   if(!("IntersectionObserver" in window))return;
   const bar=document.getElementById("buybar");let inCfg=false,seeBtn=false;
   const upd=()=>{const on=inCfg&&!seeBtn;bar.classList.toggle("on",on);document.body.classList.toggle("bar",on)};
-  new IntersectionObserver(es=>{inCfg=es[0].isIntersecting;upd()}).observe(document.getElementById("samenstellen"));
+  new IntersectionObserver(es=>{inCfg=es[0].isIntersecting;upd()},{rootMargin:"-45% 0px -45% 0px"}).observe(document.getElementById("samenstellen"));
   new IntersectionObserver(es=>{seeBtn=es[0].isIntersecting;upd()}).observe(document.querySelector(".order .acts"));
 })();
 document.getElementById("qty").addEventListener("change",e=>{setQty(e.target.value);e.target.value=S.qty});
