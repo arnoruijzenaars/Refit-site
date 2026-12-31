@@ -276,7 +276,7 @@ body.bar .proof{display:none}
   <p class="lead" data-t="cfgL"></p>
   <div class="cfg">
     <div class="view">
-      <div class="vtog" role="group" aria-label="Aanzicht"><button type="button" data-g="view" data-v="side" data-t="vSide" aria-pressed="true">Zijaanzicht</button><button type="button" data-g="view" data-v="under" data-t="vUnder" aria-pressed="false">Onderaanzicht</button><button type="button" class="lt1" data-g="light" data-v="off" data-t="lOff" aria-pressed="false">Licht uit</button><button type="button" data-g="light" data-v="on" data-t="lOn" aria-pressed="false">Licht aan</button></div>
+      <div class="vtog" role="group" aria-label="Aanzicht"><button type="button" data-g="view" data-v="side" data-t="vSide" aria-pressed="true">Zijaanzicht</button><button type="button" data-g="view" data-v="under" data-t="vUnder" aria-pressed="false">Onderaanzicht</button><button type="button" class="lt1" data-g="light" data-v="off" data-t="lOff" aria-pressed="true">Licht uit</button><button type="button" data-g="light" data-v="on" data-t="lOn" aria-pressed="false">Licht aan</button></div>
       <div class="pic" id="pic"><svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><image href="img/r-zwart-kabel.png" x="193.8" y="-800" width="12.4" height="892" preserveAspectRatio="none"></image><image href="img/r-zwart-los.webp" x="90.75" y="91" width="218.5" height="324.9"></image></svg></div>
       <div class="meta"><span id="viewName">Kabelkleur zwart · 2 m · 2700 K</span><span data-t="capShort">Illustratie</span></div>
     </div>
@@ -408,7 +408,7 @@ proof:"Design proposal 2. Not a shop. Anything with a dotted line is an example 
 }};
 
 /* state */
-const S={view:"side",light:"",lang:document.documentElement.lang==="en"?"en":"nl",color:"B",cable:"2",bulb:"N",k:"27",lm:"1",drv:"0",qty:10,how:false};
+const S={view:"side",light:"off",lang:document.documentElement.lang==="en"?"en":"nl",color:"B",cable:"2",bulb:"N",k:"27",lm:"1",drv:"0",qty:10,how:false};
 const GROUPS=[
  ["color","gColor",[["W","white"],["B","black"]]],
  ["cable","gCable",[["2","2 m"],["5","5 m"],["X","cReq"]]],
@@ -451,15 +451,15 @@ function drawView(){
   /* render of Erwin's 3D file: img/r-<kleur>-<los|bol>.webp, 8 px per mm, 1.9 svg units per mm; the cable continues upward from a 4 px strip */
   const drop={2:110,5:150,X:190}[S.cable],c=S.color==="W"?"wit":"zwart",b=S.bulb==="G"?"bol":"los",top=drop-19;
   const pic=document.getElementById("pic");
-  pic.classList.toggle("dim",!!S.light);
+  pic.classList.toggle("dim",S.light==="on");
   const u=S.view==="under"?"-onder":"";
   const cable=(f)=>`<image href="img/r-${c}-kabel.png" x="193.8" y="-800" width="12.4" height="${top+801}" preserveAspectRatio="none"${f?` filter="url(#${f})"`:""}/>`;
-  if(!S.light){
+  if(S.light!=="on"){
     pic.innerHTML=`<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${cable()}<image href="img/r-${c}-${b}${u}.webp" x="90.75" y="${top}" width="218.5" height="324.9"/></svg>`;
     return;
   }
-  /* light off / on: the same render, cut out (img/l-*.webp) on a dusk background, with glow drawn on top. Source of the light in image px (8 px per mm), see LIGHT. */
-  const k=218.5/920,ox=90.75,on=S.light==="on";
+  /* light on: the same render, cut out (img/l-*.webp) on a dusk background, with glow drawn on top. Source of the light in image px (8 px per mm), see LIGHT. */
+  const k=218.5/920,ox=90.75;
   const L={los:{"":[460,635,150],"-onder":[464,585,95]},bol:{"":[460,950,380],"-onder":[460,880,380]}}[b][u];
   const X=ox+L[0]*k,Y=top+L[1]*k,R=L[2]*k,NT=top+(u?380:475)*k;
   const img=`<image href="img/l-${c}-${b}${u}.webp" x="${ox}" y="${top}" width="218.5" height="324.9"`;
@@ -470,10 +470,7 @@ function drawView(){
   const dim=q=>`${q} 0 0 0 0  0 ${q} 0 0 0  0 0 ${q} 0 0  0 0 0 1 0`;
   let d=`<filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter><filter id="bs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>`,g="";
   const ms=` style="mix-blend-mode:screen"`;
-  if(!on){
-    d+=fl("dm",dim(b==="bol"?.3:.5));
-    g=cable("dm")+img+` filter="url(#dm)"/>`;
-  } else if(b==="bol"){
+  if(b==="bol"){
     d+=fl("dm",dim(.45))+fl("wm",".5 .12 0 0 0  .08 .42 0 0 0  0 .04 .28 0 0  0 0 0 1 0");
     d+=rg("halo",X,Y,R*3.2,[[0,wc,.42],[.36,wc,.2],[.62,wc,.07],[1,wc,0]]);
     d+=rg("gg",X,Y-R*.25,R*1.02,[[0,"#fff7e4",1],[.54,"#ffecc8",1],[.88,"#ffd8a0",1],[1,"#f4be78",1]]);
@@ -532,7 +529,7 @@ function render(){
 function setQty(n){S.qty=Math.max(10,Math.round(Number(n)||10));render()}
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.g){S[b.dataset.g]=(b.dataset.g==="light"&&S.light===b.dataset.v)?"":b.dataset.v;render();document.querySelector(`[data-g="${b.dataset.g}"][data-v="${b.dataset.v}"]`)?.focus()}
+  if(b.dataset.g){S[b.dataset.g]=b.dataset.v;render();document.querySelector(`[data-g="${b.dataset.g}"][data-v="${b.dataset.v}"]`)?.focus()}
   else if(b.dataset.l){S.lang=b.dataset.l;render()}
   else if(b.id==="minus")setQty(S.qty-1);
   else if(b.id==="plus")setQty(S.qty+1);
