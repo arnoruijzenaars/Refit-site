@@ -471,12 +471,12 @@ function drawView(){
   let d=`<filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter><filter id="bs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>`,g="";
   const ms=` style="mix-blend-mode:screen"`;
   if(b==="bol"){
-    d+=fl("dm",dim(.45))+fl("wm",".5 .12 0 0 0  .08 .42 0 0 0  0 .04 .28 0 0  0 0 0 1 0");
+    d+=fl("dm",dim(.6));
     d+=rg("halo",X,Y,R*3.8,[[0,"#ffd9a6",.5],[.3,"#ffd9a6",.3],[.55,"#ffd9a6",.13],[1,"#ffd9a6",0]]);
     d+=rg("gg",X,Y-R*.25,R*1.02,[[0,"#fffbf2",1],[.54,"#fff3e2",1],[.88,"#ffe6c6",1],[1,"#f6d6aa",1]]);
     d+=rg("nk",X,NT+R*.12,R*.5,[[0,"#fff6e6",.8],[1,"#fff6e6",0]],.6);
     d+=`<mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="560">${sil}</mask><clipPath id="cl"><rect x="0" y="${NT}" width="400" height="560"/></clipPath>`;
-    g=`<rect x="-200" y="-100" width="800" height="760" fill="url(#halo)"${ms}/>`+cable("dm")+img+` filter="url(#wm)"/>`+`<g mask="url(#mk)"><g clip-path="url(#cl)"><rect x="0" y="0" width="400" height="560" fill="url(#gg)"/></g></g>`+`<rect x="0" y="0" width="400" height="560" fill="url(#nk)"${ms}/>`;
+    g=`<rect x="-200" y="-100" width="800" height="760" fill="url(#halo)"${ms}/>`+cable("dm")+img+` filter="url(#dm)"/>`+`<g mask="url(#mk)"><g clip-path="url(#cl)"><rect x="0" y="0" width="400" height="560" fill="url(#gg)"/></g></g>`+`<rect x="0" y="0" width="400" height="560" fill="url(#nk)"${ms}/>`;
   } else if(S.view==="side"){
     d+=fl("dm",dim(.5));
     d+=rg("pool",X,Y,R*1.7,[[0,wc,.35],[.6,wc,.12],[1,wc,0]],1.13);
