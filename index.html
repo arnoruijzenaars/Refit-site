@@ -185,6 +185,7 @@ th{color:var(--mute);width:42%}
 @media(max-width:900px){.tech{grid-template-columns:1fr}}
 
 /* quote, faq, footer */
+#contact{scroll-margin-top:72px}
 .quote{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:end;border-top:1px solid var(--rule-strong);padding-top:40px}
 .quote .r{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
 @media(max-width:820px){.quote{grid-template-columns:1fr}}
@@ -369,12 +370,25 @@ body.bar .proof{display:none}
 </div></section>
 </main>
 
+<section id="contact" style="display:none"><div class="w"><div class="quote">
+  <div><h2 data-t="cH">Contact</h2><p class="lead" data-t="cL">Een vraag, of wil je iets bespreken? Laat het ons weten, dan nemen we contact met je op.</p></div>
+  <form class="of" id="cf" style="grid-column:1/-1" novalidate="">
+    <label class="hp" aria-hidden="true">x<input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label>
+    <label><span data-t="fName">Contactpersoon</span><input name="name" required="" autocomplete="name"></label>
+    <label><span data-t="fCo">Bedrijfsnaam</span><input name="company" required="" autocomplete="organization"></label>
+    <label><span data-t="fMail">E-mailadres</span><input name="email" type="email" required="" autocomplete="email"></label>
+    <label class="f"><span data-t="cMsg">Je bericht</span><textarea name="message" required=""></textarea></label>
+    <div class="go"><button type="submit" class="btn" id="cSend" data-t="cSend">Bericht versturen</button></div>
+  </form>
+  <div class="ofm" id="cfm" role="status" style="grid-column:1/-1"></div>
+</div></div></section>
+
 <footer><div class="w">
   <div><a class="logo" href="#top">Refit</a><p style="margin-top:10px" data-t="own">Refit is onderdeel van Ledlabel.</p></div>
   <div class="cols">
     <div><h4 data-t="fo1">Bestellen</h4><ul id="fo1l"><li>Samenstellen</li><li>Offerte aanvragen</li><li>Levering en verzendkosten</li></ul></div>
     <div><h4 data-t="fo2">Product</h4><ul id="fo2l"><li>Technische gegevens</li><li>Downloads</li><li>Drivers en besturing</li></ul></div>
-    <div><h4 data-t="fo3">Ledlabel</h4><ul id="fo3l"><li>LedLabel B.V.</li><li>De Beverspijken 8-12</li><li>5221 ED 's-Hertogenbosch</li><li>+31 (0)73 5036215</li><li>KVK 66124301 · btw NL856404809B01</li><li><a href="https://www.ledlabel.nl/contact/">Contact</a></li></ul></div>
+    <div><h4 data-t="fo3">Ledlabel</h4><ul id="fo3l"><li>LedLabel B.V.</li><li>De Beverspijken 8-12</li><li>5221 ED 's-Hertogenbosch</li><li>+31 (0)73 5036215</li><li>KVK 66124301 · btw NL856404809B01</li><li><a href="#contact">Contact</a></li></ul></div>
   </div>
 </div></footer>
 <div class="buybar" id="buybar"><div><span data-t="lTotalS">Totaal excl. btw</span><b class="num" id="barTotal"><span class="ex" title="voorbeeld / example">€ 0,00</span></b></div><button type="button" class="btn" id="barBuy" data-t="order">Bestellen</button><a class="btn" id="barQuote" href="#offerte" data-t="quote" style="display: none;">Offerte aanvragen</a></div>
@@ -415,8 +429,8 @@ faq:[["Kan ik als particulier bestellen?","Ja, via je verlichtingsspecialist. Di
 own:"Refit is onderdeel van Ledlabel.",
 fo1:"Bestellen",fo1l:["Samenstellen","Offerte aanvragen","Levering en verzendkosten"],
 fo2:"Product",fo2l:["Technische gegevens","Downloads","Drivers en besturing"],
-fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · btw NL856404809B01","<a href=\"https://www.ledlabel.nl/contact/\">Contact</a>"],
-skAlt:"Schets: een gewone E27 fitting met peertje wordt gewisseld voor de Refit geïntegreerde LED fitting, met of zonder glazen bol. De kap kan blijven hangen.",langAria:"Taal"
+fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · btw NL856404809B01","<a href=\"#contact\">Contact</a>"],
+cH:"Contact",cL:"Een vraag, of wil je iets bespreken? Laat het ons weten, dan nemen we contact met je op.",cMsg:"Je bericht",cSend:"Bericht versturen",cOk:"Dank je wel. Je bericht is binnen. We nemen contact met je op.",skAlt:"Schets: een gewone E27 fitting met peertje wordt gewisseld voor de Refit geïntegreerde LED fitting, met of zonder glazen bol. De kap kan blijven hangen.",langAria:"Taal"
 },
 en:{
 n1:"Configure",n2:"Brands",n3:"Technical",n4:"Questions",order:"Order",quote:"Request a quote",
@@ -451,8 +465,8 @@ faq:[["Can I order as a private customer?","Yes, through your lighting specialis
 own:"Refit is part of Ledlabel.",
 fo1:"Ordering",fo1l:["Configure","Request a quote","Delivery and shipping"],
 fo2:"Product",fo2l:["Technical data","Downloads","Drivers and control"],
-fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","CoC 66124301 · VAT NL856404809B01","<a href=\"https://www.ledlabel.nl/contact/\">Contact</a>"],
-skAlt:"Sketch: an E27 socket with bulb is swapped for the Refit integrated LED fitting, with or without glass globe. The shade can stay in place.",langAria:"Language"
+fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","CoC 66124301 · VAT NL856404809B01","<a href=\"#contact\">Contact</a>"],
+cH:"Contact",cL:"A question, or something you want to discuss? Let us know and we will get back to you.",cMsg:"Your message",cSend:"Send message",cOk:"Thank you. Your message has been received. We will get back to you.",skAlt:"Sketch: an E27 socket with bulb is swapped for the Refit integrated LED fitting, with or without glass globe. The shade can stay in place.",langAria:"Language"
 },
 de:{
 n1:"Konfigurieren",n2:"Marken",n3:"Technik",n4:"Fragen",order:"Bestellen",quote:"Angebot anfragen",
@@ -487,8 +501,8 @@ faq:[["Kann ich als Privatperson bestellen?","Ja, über deinen Lichtfachhändler
 own:"Refit gehört zu Ledlabel.",
 fo1:"Bestellen",fo1l:["Konfigurieren","Angebot anfragen","Lieferung und Versandkosten"],
 fo2:"Produkt",fo2l:["Technische Daten","Downloads","Treiber und Steuerung"],
-fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · USt-IdNr. NL856404809B01","<a href=\"https://www.ledlabel.nl/contact/\">Kontakt</a>"],
-skAlt:"Skizze: eine normale E27-Fassung mit Glühbirne wird gegen das integrierte LED-Modul von Refit getauscht, mit oder ohne Glaskugel. Der Schirm kann hängen bleiben.",langAria:"Sprache"
+fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · USt-IdNr. NL856404809B01","<a href=\"#contact\">Kontakt</a>"],
+cH:"Kontakt",cL:"Eine Frage, oder möchtest du etwas besprechen? Schreib uns, dann melden wir uns bei dir.",cMsg:"Deine Nachricht",cSend:"Nachricht senden",cOk:"Danke. Deine Nachricht ist eingegangen. Wir melden uns bei dir.",skAlt:"Skizze: eine normale E27-Fassung mit Glühbirne wird gegen das integrierte LED-Modul von Refit getauscht, mit oder ohne Glaskugel. Der Schirm kann hängen bleiben.",langAria:"Sprache"
 },
 fr:{
 n1:"Configurer",n2:"Marques",n3:"Technique",n4:"Questions",order:"Commander",quote:"Demander un devis",
@@ -523,8 +537,8 @@ faq:[["Puis-je commander en tant que particulier ?","Oui, par l'intermédiaire d
 own:"Refit fait partie de Ledlabel.",
 fo1:"Commander",fo1l:["Configurer","Demander un devis","Livraison et frais d'expédition"],
 fo2:"Produit",fo2l:["Caractéristiques techniques","Téléchargements","Drivers et commande"],
-fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · TVA NL856404809B01","<a href=\"https://www.ledlabel.nl/contact/\">Contact</a>"],
-skAlt:"Croquis : une douille E27 classique avec ampoule est remplacée par le module LED intégré Refit, avec ou sans globe en verre. L'abat-jour peut rester en place.",langAria:"Langue"
+fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · TVA NL856404809B01","<a href=\"#contact\">Contact</a>"],
+cH:"Contact",cL:"Une question, ou un sujet à aborder ? Dites-le-nous, nous vous répondrons.",cMsg:"Votre message",cSend:"Envoyer le message",cOk:"Merci. Votre message nous est bien parvenu. Nous vous répondrons.",skAlt:"Croquis : une douille E27 classique avec ampoule est remplacée par le module LED intégré Refit, avec ou sans globe en verre. L'abat-jour peut rester en place.",langAria:"Langue"
 },
 it:{
 n1:"Configura",n2:"Marchi",n3:"Tecnica",n4:"Domande",order:"Ordina",quote:"Richiedi un preventivo",
@@ -559,8 +573,8 @@ faq:[["Posso ordinare come privato?","Sì, tramite il tuo specialista dell'illum
 own:"Refit fa parte di Ledlabel.",
 fo1:"Ordinare",fo1l:["Configura","Richiedi un preventivo","Consegna e spese di spedizione"],
 fo2:"Prodotto",fo2l:["Dati tecnici","Download","Driver e controllo"],
-fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · P. IVA NL856404809B01","<a href=\"https://www.ledlabel.nl/contact/\">Contatti</a>"],
-skAlt:"Schizzo: un normale portalampada E27 con lampadina viene sostituito dal modulo LED integrato Refit, con o senza globo in vetro. Il paralume può restare dov'è.",langAria:"Lingua"
+fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · P. IVA NL856404809B01","<a href=\"#contact\">Contatti</a>"],
+cH:"Contatti",cL:"Una domanda, o vuoi parlarne? Scrivici e ti risponderemo.",cMsg:"Il tuo messaggio",cSend:"Invia messaggio",cOk:"Grazie. Il tuo messaggio è arrivato. Ti risponderemo.",skAlt:"Schizzo: un normale portalampada E27 con lampadina viene sostituito dal modulo LED integrato Refit, con o senza globo in vetro. Il paralume può restare dov'è.",langAria:"Lingua"
 },
 es:{
 n1:"Configurar",n2:"Marcas",n3:"Técnica",n4:"Preguntas",order:"Pedir",quote:"Solicitar presupuesto",
@@ -595,8 +609,8 @@ faq:[["¿Puedo pedir como particular?","Sí, a través de tu especialista en ilu
 own:"Refit forma parte de Ledlabel.",
 fo1:"Pedir",fo1l:["Configurar","Solicitar presupuesto","Entrega y gastos de envío"],
 fo2:"Producto",fo2l:["Datos técnicos","Descargas","Drivers y control"],
-fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · IVA NL856404809B01","<a href=\"https://www.ledlabel.nl/contact/\">Contacto</a>"],
-skAlt:"Boceto: un portalámparas E27 normal con bombilla se cambia por el módulo LED integrado de Refit, con o sin globo de vidrio. La pantalla puede quedarse.",langAria:"Idioma"
+fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · IVA NL856404809B01","<a href=\"#contact\">Contacto</a>"],
+cH:"Contacto",cL:"¿Una pregunta, o algo que quieras comentar? Escríbenos y te respondemos.",cMsg:"Tu mensaje",cSend:"Enviar mensaje",cOk:"Gracias. Hemos recibido tu mensaje. Te responderemos.",skAlt:"Boceto: un portalámparas E27 normal con bombilla se cambia por el módulo LED integrado de Refit, con o sin globo de vidrio. La pantalla puede quedarse.",langAria:"Idioma"
 },
 pl:{
 n1:"Konfiguracja",n2:"Marki",n3:"Dane techniczne",n4:"Pytania",order:"Zamów",quote:"Zapytaj o ofertę",
@@ -631,8 +645,8 @@ faq:[["Czy mogę zamówić jako osoba prywatna?","Tak, przez swojego specjalist�
 own:"Refit jest częścią Ledlabel.",
 fo1:"Zamawianie",fo1l:["Konfiguracja","Zapytaj o ofertę","Dostawa i koszty wysyłki"],
 fo2:"Produkt",fo2l:["Dane techniczne","Pliki do pobrania","Zasilacze i sterowanie"],
-fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · VAT NL856404809B01","<a href=\"https://www.ledlabel.nl/contact/\">Kontakt</a>"],
-skAlt:"Szkic: zwykła oprawka E27 z żarówką zostaje wymieniona na zintegrowany moduł LED Refit, ze szklaną kulą lub bez. Abażur może zostać.",langAria:"Język"
+fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · VAT NL856404809B01","<a href=\"#contact\">Kontakt</a>"],
+cH:"Kontakt",cL:"Pytanie albo coś do omówienia? Napisz do nas, a odpowiemy.",cMsg:"Twoja wiadomość",cSend:"Wyślij wiadomość",cOk:"Dziękujemy. Twoja wiadomość dotarła do nas. Odpowiemy.",skAlt:"Szkic: zwykła oprawka E27 z żarówką zostaje wymieniona na zintegrowany moduł LED Refit, ze szklaną kulą lub bez. Abażur może zostać.",langAria:"Język"
 }
 };
 /* All texts of all languages are in T. After a text change run: node check.js (lists missing keys), then node build.js */
@@ -858,6 +872,23 @@ document.getElementById("qf").addEventListener("submit",async e=>{
   btn.disabled=false;
 });
 document.addEventListener("click",e=>{if(e.target.closest('a[href="#offerte"]'))document.getElementById("qf").style.display=""});
+/* contact: the footer link opens a small contact form (mail to us is Dutch, via the same Web3Forms key) */
+document.addEventListener("click",e=>{const a=e.target.closest('a[href="#contact"]');if(!a)return;e.preventDefault();const c=document.getElementById("contact");c.style.display="";c.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>document.querySelector("#cf [name=name]").focus({preventScroll:true}),400)});
+document.getElementById("cf").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,m=document.getElementById("cfm"),btn=document.getElementById("cSend");
+  const show=k=>{m.textContent=t(k);m.classList.add("on")};
+  if(f.elements.botcheck.value)return;
+  if(!f.checkValidity()){show("fMiss");f.reportValidity&&f.reportValidity();return}
+  const v=n=>f.elements[n].value.trim();
+  const d={access_key:ORDER_KEY,subject:"Refit CONTACT: "+v("company"),from_name:"Refit site",botcheck:"",Naam:v("name"),Bedrijf:v("company"),email:v("email"),Bericht:v("message"),Taal:S.lang};
+  btn.disabled=true;show("fSending");
+  try{
+    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+    const j=await r.json();
+    if(j.success){show("cOk");f.reset();f.style.display="none"}else show("fErr");
+  }catch(err){show("fErr")}
+  btn.disabled=false;
+});
 function setQty(n){S.qty=Math.max(10,Math.round(Number(n)||10));render()}
 /* language menu: the links are real pages (index.html, en.html, de.html ...); in the page itself we switch without reloading */
 (function(){
