@@ -115,13 +115,16 @@ h2{font-size:clamp(30px,4.4vw,60px);font-weight:500;letter-spacing:-.04em;line-h
 /* configurator */
 .cfg{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,80px);margin-top:clamp(36px,5vw,64px);align-items:start}
 .view{position:sticky;top:88px;border:1px solid var(--rule);height:min(640px,calc(100vh - 120px));display:flex;flex-direction:column}
-.view .pic{flex:1;min-height:0}
-.view .pic.dim{background:radial-gradient(120% 90% at 50% 0%,#55534f,#34332f 75%)}
+.view .pic{flex:1;min-height:0;position:relative;--pb:0px}
+.view .pic::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0%,#55534f,#34332f 75%);opacity:0;transition:opacity .7s ease}
+.view .pic.dim::before{opacity:1}
+.view .pic svg{position:absolute;left:0;right:0;top:0;bottom:var(--pb);transition:opacity .6s ease}
+@media(prefers-reduced-motion:reduce){.view .pic::before,.view .pic svg{transition:none}}
 .vtog{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:1px solid var(--rule)}
 .vtog button{flex:1 1 0;min-width:0;font:inherit;font-size:13px;min-height:34px;padding:4px 6px;background:var(--paper);color:var(--ink);border:1px solid #bdbdbd;cursor:pointer;line-height:1.2}
 .vtog button:hover{border-color:var(--ink)}
 .vtog button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:500}
-.view svg{width:100%;height:100%;display:block}
+.view svg{display:block}
 .view .meta{border-top:1px solid var(--rule);padding:14px 18px;display:flex;justify-content:space-between;gap:12px;font-size:13px}
 .view .meta span:last-child{color:var(--mute)}
 .row{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;padding:20px 0;border-top:1px solid var(--rule)}
@@ -152,7 +155,7 @@ h2{font-size:clamp(30px,4.4vw,60px);font-weight:500;letter-spacing:-.04em;line-h
 .how ol{list-style:none;counter-reset:s}
 .how li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;padding:10px 0;border-top:1px solid var(--rule);font-size:15px}
 .how li::before{content:counter(s);color:var(--ochre);font-variant-numeric:tabular-nums}
-@media(max-width:900px){.cfg{grid-template-columns:1fr}.view{display:grid;grid-template-rows:minmax(0,1fr) auto}.view .pic{grid-area:1/1;padding-bottom:48px;box-sizing:border-box}.view .pic svg{overflow:visible;clip-path:inset(0 -400px -100px -400px)}.vtog{grid-area:1/1;align-self:end;justify-self:stretch;z-index:2;position:static;padding:0 8px 8px;border:0;gap:3px;flex-wrap:nowrap}.view .meta{grid-row:2}.vtog .lt1{margin-left:0}.vtog button{min-height:32px;padding:3px 0;font-size:10.5px;letter-spacing:-.01em;white-space:nowrap}.view{position:sticky;top:64px;z-index:10;background:var(--paper);height:clamp(300px,46vh,400px)}.view .meta{padding:8px 14px;font-size:12px}.row{grid-template-columns:1fr;gap:10px}.row h3{padding-top:0}}
+@media(max-width:900px){.cfg{grid-template-columns:1fr}.view{display:grid;grid-template-rows:minmax(0,1fr) auto}.view .pic{grid-area:1/1;--pb:48px}.view .pic svg{overflow:visible;clip-path:inset(0 -400px -100px -400px)}.vtog{grid-area:1/1;align-self:end;justify-self:stretch;z-index:2;position:static;padding:0 8px 8px;border:0;gap:3px;flex-wrap:nowrap}.view .meta{grid-row:2}.vtog .lt1{margin-left:0}.vtog button{min-height:32px;padding:3px 0;font-size:10.5px;letter-spacing:-.01em;white-space:nowrap}.view{position:sticky;top:64px;z-index:10;background:var(--paper);height:clamp(300px,46vh,400px)}.view .meta{padding:8px 14px;font-size:12px}.row{grid-template-columns:1fr;gap:10px}.row h3{padding-top:0}}
 @media(max-width:380px){.vtog button{font-size:9.5px}}
 
 /* trust */
@@ -291,11 +294,11 @@ body.bar .proof{display:none}
   <div class="cfg">
     <div class="view">
       <div class="vtog" role="group" aria-label="View"><button type="button" data-g="view" data-v="side" data-t="vSide" aria-pressed="true">Side view</button><button type="button" data-g="view" data-v="under" data-t="vUnder" aria-pressed="false">From below</button><button type="button" class="lt1" data-g="light" data-v="off" data-t="lOff" aria-pressed="true">Light off</button><button type="button" data-g="light" data-v="on" data-t="lOn" aria-pressed="false">Light on</button></div>
-      <div class="pic" id="pic"><svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><image href="img/r-zwart-kabel.png" x="193.8" y="-800" width="12.4" height="892" preserveAspectRatio="none"></image><image href="img/r-zwart-los.webp" x="90.75" y="91" width="218.5" height="324.9"></image></svg></div>
+      <div class="pic" id="pic"><svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><image href="img/r-zwart-kabel.png" x="193.8" y="-800" width="12.4" height="892" preserveAspectRatio="none"></image><image href="img/l-zwart-los.webp" x="90.75" y="91" width="218.5" height="324.9"></image></svg></div>
       <div class="meta"><span id="viewName">Cable colour black · 2 m · 2700 K</span><span data-t="capShort">Illustration</span></div>
     </div>
     <div>
-      <div id="rows"><div class="row"><h3>Cable colour</h3><div class="seg" role="group" aria-label="Cable colour"><button type="button" data-g="color" data-v="W" aria-pressed="false">White</button><button type="button" data-g="color" data-v="B" aria-pressed="true">Black</button><button type="button" data-g="color" data-v="A" aria-pressed="false">Other<small>on request</small></button></div></div><div class="row"><h3>Cable length</h3><div class="seg" role="group" aria-label="Cable length"><button type="button" data-g="cable" data-v="2" aria-pressed="true">2 m</button><button type="button" data-g="cable" data-v="5" aria-pressed="false">5 m</button><button type="button" data-g="cable" data-v="X" aria-pressed="false">Other<small>on request</small></button></div></div><div class="row"><h3>Glass globe</h3><div class="seg" role="group" aria-label="Glass globe"><button type="button" data-g="bulb" data-v="N" aria-pressed="true">Without</button><button type="button" data-g="bulb" data-v="G" aria-pressed="false">With<small><span class="ex" title="voorbeeld / example">Ø 95 mm</span></small></button><button type="button" data-g="bulb" data-v="A" aria-pressed="false">Other<small>on request</small></button></div></div><div class="row"><h3>Colour temperature</h3><div class="seg" role="group" aria-label="Colour temperature"><button type="button" data-g="k" data-v="27" aria-pressed="true">2700 K</button><button type="button" data-g="k" data-v="30" aria-pressed="false">3000 K</button><button type="button" data-g="k" data-v="40" aria-pressed="false">4000 K</button><button type="button" data-g="k" data-v="A" aria-pressed="false">Other<small>on request</small></button></div></div><div class="row"><h3>Light output</h3><div class="seg" role="group" aria-label="Light output"><button type="button" data-g="lm" data-v="1" aria-pressed="true">Level 1<small>1.5 W</small></button><button type="button" data-g="lm" data-v="2" aria-pressed="false">Level 2<small>3 W</small></button><button type="button" data-g="lm" data-v="3" aria-pressed="false">Level 3<small>5 W</small></button><button type="button" data-g="lm" data-v="A" aria-pressed="false">Other<small>on request</small></button></div></div><div class="row"><h3>Driver</h3><div class="seg" role="group" aria-label="Driver"><button type="button" data-g="drv" data-v="0" aria-pressed="true">Standard</button><button type="button" data-g="drv" data-v="1" aria-pressed="false">Casambi</button><button type="button" data-g="drv" data-v="3" aria-pressed="false">DALI</button><button type="button" data-g="drv" data-v="2" aria-pressed="false">Other<small>on request</small></button></div></div></div>
+      <div id="rows"><div class="row"><h3>Cable colour</h3><div class="seg" role="group" aria-label="Cable colour"><button type="button" data-g="color" data-v="W" aria-pressed="false">White</button><button type="button" data-g="color" data-v="B" aria-pressed="true">Black</button><button type="button" data-g="color" data-v="A" aria-pressed="false">Other<small>on request</small></button></div></div><div class="row"><h3>Cable length</h3><div class="seg" role="group" aria-label="Cable length"><button type="button" data-g="cable" data-v="2" aria-pressed="true">2 m</button><button type="button" data-g="cable" data-v="5" aria-pressed="false">5 m</button><button type="button" data-g="cable" data-v="X" aria-pressed="false">Other<small>on request</small></button></div></div><div class="row"><h3>Glass globe</h3><div class="seg" role="group" aria-label="Glass globe"><button type="button" data-g="bulb" data-v="N" aria-pressed="true">Without</button><button type="button" data-g="bulb" data-v="G" aria-pressed="false">With<small><span class="ex" title="voorbeeld / example">Ø 95 mm</span></small></button><button type="button" data-g="bulb" data-v="A" aria-pressed="false">Other<small>on request</small></button></div></div><div class="row"><h3>Colour temperature</h3><div class="seg" role="group" aria-label="Colour temperature"><button type="button" data-g="k" data-v="27" aria-pressed="true">2700 K</button><button type="button" data-g="k" data-v="30" aria-pressed="false">3000 K</button><button type="button" data-g="k" data-v="40" aria-pressed="false">4000 K</button><button type="button" data-g="k" data-v="A" aria-pressed="false">Other<small>on request</small></button></div></div><div class="row"><h3>Light output</h3><div class="seg" role="group" aria-label="Light output"><button type="button" data-g="lm" data-v="1" aria-pressed="true">1.5 W</button><button type="button" data-g="lm" data-v="2" aria-pressed="false">3 W</button><button type="button" data-g="lm" data-v="3" aria-pressed="false">5 W</button><button type="button" data-g="lm" data-v="A" aria-pressed="false">Other<small>on request</small></button></div></div><div class="row"><h3>Driver</h3><div class="seg" role="group" aria-label="Driver"><button type="button" data-g="drv" data-v="0" aria-pressed="true">Standard</button><button type="button" data-g="drv" data-v="1" aria-pressed="false">Casambi</button><button type="button" data-g="drv" data-v="3" aria-pressed="false">DALI</button><button type="button" data-g="drv" data-v="2" aria-pressed="false">Other<small>on request</small></button></div></div></div>
       <div class="order">
         <div class="line"><span data-t="lArt">Article number</span><span class="code" id="art">ILP-B2N-L1-27</span></div>
         <div class="line"><span data-t="lStock">Delivery</span><span data-t="lStockV">From stock</span></div>
@@ -340,7 +343,7 @@ body.bar .proof{display:none}
   <div class="r"><button type="button" class="btn" id="qBtn" data-t="quote">Request a quote</button><div class="msg" id="qMsg" data-t="qMsg"></div></div>
   <form class="of" id="qf" style="grid-column:1/-1;display:none" novalidate="">
     <label class="hp" aria-hidden="true">x<input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label>
-    <div id="qcfg" style="display:contents"><div class="qs"><b>Your choices</b><span>Cable colour: Black · Cable length: 2 m · Glass globe: Without · Colour temperature: 2700 K · Light output: Level 1 (1,5 W) · Driver: Standard · Quantity: 10</span></div></div>
+    <div id="qcfg" style="display:contents"><div class="qs"><b>Your choices</b><span>Cable colour: Black · Cable length: 2 m · Glass globe: Without · Colour temperature: 2700 K · Light output: 1.5 W · Driver: Standard · Quantity: 10</span></div></div>
     <label><span data-t="fCo">Company name</span><input name="company" required="" autocomplete="organization"></label>
     <label><span data-t="fName">Contact person</span><input name="name" required="" autocomplete="name"></label>
     <label><span data-t="fMail">E-mail address</span><input name="email" type="email" required="" autocomplete="email"></label>
@@ -384,7 +387,7 @@ w1h:"Duurzaam",w1p:"Vervang je bestaande E27 fitting door de Refit integrated LE
 w2h:"Klaar voor alle besturingssystemen",w2p:"Met de juiste driver werkt Refit met domotica en met systemen zoals Casambi en DALI.",w2s:X("Het overzicht van drivers en systemen volgt."),
 cfgH:"Stel je fitting samen.",cfgL:"",
 gColor:"Kabelkleur",gCable:"Kabellengte",gBulb:"Glazen bol",gK:"Lichtkleur",gLm:"Lichtsterkte",gDrv:"Driver",
-white:"Wit",black:"Zwart",none:"Zonder",withB:"Met",bulbS:X("Ø 95 mm"),lvl:"Stand",lmS1:"1,5 W",lmS2:"3 W",lmS3:"5 W",
+white:"Wit",black:"Zwart",none:"Zonder",withB:"Met",bulbS:X("Ø 95 mm"),lmS1:"1,5 W",lmS2:"3 W",lmS3:"5 W",
 cReq:"Op aanvraag",d0:"Standaard",d1:"Casambi",d1s:X("voorbeeld"),d3:"DALI",d2:"Anders",d2s:"op aanvraag",
 lArt:"Artikelnummer",lCert:"Keurmerk",lStock:"Levertijd",lStockV:"Uit voorraad",lUnit:"Per stuk, excl. btw",exTag:"voorbeeldprijs",lQty:"Aantal (minimaal 10)",lTotal:"Totaal excl. btw en verzending",lTotalS:"Totaal excl. btw",
 ship:"Verzendkosten komen er apart bij.",
@@ -420,7 +423,7 @@ w1h:"Sustainable",w1p:"Replace your existing E27 socket with the Refit integrate
 w2h:"Ready for all control systems",w2p:"With the right driver, Refit works with home automation and with systems such as Casambi and DALI.",w2s:X("The overview of drivers and systems will follow."),
 cfgH:"Configure your Refit.",cfgL:"",
 gColor:"Cable colour",gCable:"Cable length",gBulb:"Glass globe",gK:"Colour temperature",gLm:"Light output",gDrv:"Driver",
-white:"White",black:"Black",none:"Without",withB:"With",bulbS:X("Ø 95 mm"),lvl:"Level",lmS1:"1.5 W",lmS2:"3 W",lmS3:"5 W",
+white:"White",black:"Black",none:"Without",withB:"With",bulbS:X("Ø 95 mm"),lmS1:"1.5 W",lmS2:"3 W",lmS3:"5 W",
 cReq:"On request",d0:"Standard",d1:"Casambi",d1s:X("example"),d3:"DALI",d2:"Other",d2s:"on request",
 lArt:"Article number",lCert:"Certification",lStock:"Delivery",lStockV:"From stock",lUnit:"Per piece, excl. VAT",exTag:"example price",lQty:"Quantity (minimum 10)",lTotal:"Total excl. VAT and shipping",lTotalS:"Total excl. VAT",
 ship:"Shipping is charged separately.",
@@ -450,7 +453,7 @@ const GROUPS=[
  ["cable","gCable",[["2","2 m"],["5","5 m"],["X","d2","d2s"]]],
  ["bulb","gBulb",[["N","none"],["G","withB","bulbS"],["A","d2","d2s"]]],
  ["k","gK",[["27","2700 K"],["30","3000 K"],["40","4000 K"],["A","d2","d2s"]]],
- ["lm","gLm",[["1","lvl 1","lmS1"],["2","lvl 2","lmS2"],["3","lvl 3","lmS3"],["A","d2","d2s"]]],
+ ["lm","gLm",[["1","lmS1"],["2","lmS2"],["3","lmS3"],["A","d2","d2s"]]],
  ["drv","gDrv",[["0","d0"],["1","d1"],["3","d3"],["2","d2","d2s"]]]
 ];
 /* example prices only */
@@ -482,6 +485,25 @@ function drawStage(){
   const L=[[130,60,"W","G",.8],[330,170,"B","N",.92],[600,90,"B","G",1.18],[860,210,"W","N",.92],[1070,40,"B","N",.8]];
   document.getElementById("stage").innerHTML=`<svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${L.map(l=>lamp(l[0],l[1],{color:l[2],bulb:l[3],s:l[4]})).join("")}</svg>`;
 }
+/* picture changes fade: the new drawing fades in over the old one, which fades out and is then removed */
+let picN=0,picLast="",picSig="";
+function setPic(html,sig){
+  const pic=document.getElementById("pic");
+  if(html===picLast)return;picLast=html;
+  const n=++picN;
+  html=html.replace(/id="([^"]+)"/g,(m,i)=>`id="${i}-${n}"`).replace(/url\(#([^)]+)\)/g,(m,i)=>`url(#${i}-${n})`);
+  const same=sig===picSig;picSig=sig;/* only light colour or power changed: switch at once, no fade */
+  const old=[...pic.querySelectorAll("svg")];
+  if(same){old.forEach(o=>o.remove())}
+  const w=document.createElement("div");w.innerHTML=html;const svg=w.firstElementChild;
+  if(old.length&&!same){svg.style.opacity="0"}
+  pic.appendChild(svg);
+  if(old.length&&!same){
+    void svg.getBoundingClientRect();
+    requestAnimationFrame(()=>{svg.style.opacity="1";old.forEach(o=>o.style.opacity="0")});
+    setTimeout(()=>old.forEach(o=>o.remove()),700);
+  }
+}
 function drawView(){
   uid=100;
   /* render of Erwin's 3D file: img/r-<kleur>-<los|bol>.webp, 8 px per mm, 1.9 svg units per mm; the cable continues upward from a 4 px strip */
@@ -489,11 +511,12 @@ function drawView(){
   const E=k=>S[k]==="A"?((S.last||{})[k]||{color:"B",bulb:"N",k:"27",lm:"2"}[k]):S[k];
   const drop={2:110,5:150,X:190}[S.cable],c=E("color")==="W"?"wit":"zwart",b=E("bulb")==="G"?"bol":"los",top=drop-19;
   const pic=document.getElementById("pic");
+  const sig=[S.view,S.light,c,S.cable,b].join();
   pic.classList.toggle("dim",S.light==="on");
   const u=S.view==="under"?"-onder":"";
   const cable=(f)=>`<image href="img/r-${c}-kabel.png" x="193.8" y="-800" width="12.4" height="${top+801}" preserveAspectRatio="none"${f?` filter="url(#${f})"`:""}/>`;
   if(S.light!=="on"){
-    pic.innerHTML=`<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${cable()}<image href="img/r-${c}-${b}${u}.webp" x="90.75" y="${top}" width="218.5" height="324.9"/></svg>`;
+    setPic(`<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${cable()}<image href="img/l-${c}-${b}${u}.webp" x="90.75" y="${top}" width="218.5" height="324.9"/></svg>`,sig);
     return;
   }
   /* light on: the same render, cut out (img/l-*.webp) on a dusk background, with glow drawn on top. Source of the light in image px (8 px per mm), see LIGHT. */
@@ -535,7 +558,7 @@ function drawView(){
     d+=rg("disc",X,Y,R*1.35*(.85+.15*F),[[0,"#fff",1],[.37,P.d1,.95],[.7,P.d2,.6],[1,P.d2,0]]);
     g=`<rect x="-200" y="-100" width="800" height="760" fill="url(#halo)"${ms}/>`+cable("dm")+img+` filter="url(#dm)"/>`+`<rect x="0" y="0" width="400" height="560" fill="url(#disc)" opacity="${.6+.4*F}"${ms}/>`;
   }
-  pic.innerHTML=`<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><defs>${d}</defs>${g}</svg>`;
+  setPic(`<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><defs>${d}</defs>${g}</svg>`,sig);
 }
 
 const t=k=>T[S.lang][k];
@@ -550,7 +573,7 @@ function cfgVal(k){
   if(k==="cable")return v+" m";
   if(k==="bulb")return v==="G"?t("withB")+", "+t("bulbS").replace(/<[^>]*>/g,""):t("none");
   if(k==="k")return v+"00 K";
-  if(k==="lm")return t("lvl")+" "+v+" ("+["1,5 W","3 W","5 W"][+v-1]+")";
+  if(k==="lm")return t("lmS"+v);
   return t(["d0","d1","d2","d3"][+v]).replace(/<[^>]*>/g,"");
 }
 /* quote form: summary of the normal choices, and an own field for every choice that is set to "Other" */
@@ -601,7 +624,7 @@ function orderData(f){
   const v=n=>f.elements[n].value.trim();
   return {access_key:ORDER_KEY,subject:"Refit bestelling: "+art+" x "+S.qty+" ("+v("company")+")",from_name:"Refit site",botcheck:f.elements.botcheck.checked||f.elements.botcheck.value?"1":"",
     Bedrijf:v("company"),"KVK / btw nummer":v("registration"),Contactpersoon:v("name"),email:v("email"),Telefoon:v("phone"),Afleveradres:v("address"),Opmerking:v("note"),
-    Artikelnummer:art,Kleur:t(S.color==="W"?"white":"black"),Kabel:S.cable+" m",Bolletje:S.bulb==="G"?"met glazen bolletje":"zonder bolletje",Lichtkleur:S.k+"00 K",Lichtniveau:S.lm,Driver:t(["d0","d1","d2","d3"][+S.drv]),
+    Artikelnummer:art,Kleur:t(S.color==="W"?"white":"black"),Kabel:S.cable+" m",Bolletje:S.bulb==="G"?"met glazen bolletje":"zonder bolletje",Lichtkleur:S.k+"00 K",Lichtsterkte:["1,5 W","3 W","5 W"][+S.lm-1],Driver:t(["d0","d1","d2","d3"][+S.drv]),
     Aantal:S.qty,"Prijs per stuk (ex btw, voorlopig)":eur(unit),"Totaal (ex btw, voorlopig)":eur(unit*S.qty),Taal:S.lang};
 }
 document.getElementById("of").addEventListener("submit",async e=>{
