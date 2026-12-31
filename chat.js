@@ -5,13 +5,13 @@
   if (q.get("chat") === "1") sessionStorage.setItem("refitchat", "1");
   if (!sessionStorage.getItem("refitchat") && !window.CHAT_OPEN) return;
   var L = {
-    nl: ["Vragen over Refit?", "Stel je vraag", "Verstuur", "Hoi, ik ben Rick, de AI assistent van Refit. Ik ken Refit goed, maar ben nog aan het leren. Weet ik het niet, dan stuur ik je vraag door en antwoordt een collega je per mail.", "Het gesprek wordt bewaard.", "Dat lukt nu even niet. Probeer het later nog eens."],
-    en: ["Questions about Refit?", "Ask your question", "Send", "Hi, I am Rick, the AI assistant of Refit. I know Refit well, but I am still learning. If I do not know, I will pass your question on and a colleague will answer you by email.", "The conversation is saved.", "That did not work just now. Please try again later."],
-    de: ["Fragen zu Refit?", "Deine Frage", "Senden", "Hallo, ich bin Rick, der KI Assistent von Refit. Ich kenne Refit gut, lerne aber noch. Wenn ich es nicht weiß, leite ich deine Frage weiter und ein Kollege antwortet dir per E-Mail.", "Das Gespräch wird gespeichert.", "Das hat gerade nicht geklappt. Bitte versuche es später noch einmal."],
-    fr: ["Des questions sur Refit ?", "Posez votre question", "Envoyer", "Bonjour, je suis Rick, l'assistant IA de Refit. Je connais bien Refit, mais j'apprends encore. Si je ne sais pas, je transmets votre question et un collègue vous répond par e-mail.", "La conversation est enregistrée.", "Cela n'a pas fonctionné. Merci de réessayer plus tard."],
-    it: ["Domande su Refit?", "Fai la tua domanda", "Invia", "Ciao, sono Rick, l'assistente IA di Refit. Conosco bene Refit, ma sto ancora imparando. Se non lo so, inoltro la tua domanda e un collega ti risponde via e-mail.", "La conversazione viene salvata.", "Non ha funzionato. Riprova più tardi."],
-    es: ["¿Preguntas sobre Refit?", "Haz tu pregunta", "Enviar", "Hola, soy Rick, el asistente de IA de Refit. Conozco bien Refit, pero sigo aprendiendo. Si no lo sé, reenvío tu pregunta y un compañero te responde por correo.", "La conversación se guarda.", "No ha funcionado. Inténtalo de nuevo más tarde."],
-    pl: ["Pytania o Refit?", "Zadaj pytanie", "Wyślij", "Cześć, jestem Rick, asystent AI Refit. Dobrze znam Refit, ale wciąż się uczę. Jeśli nie wiem, przekażę pytanie dalej, a kolega odpowie e-mailem.", "Rozmowa jest zapisywana.", "Nie udało się. Spróbuj ponownie później."]
+    nl: ["Vragen over Refit?", "Stel je vraag", "Verstuur", "Hoi, ik ben Rick, de AI assistent van Refit. Ik ken Refit goed, maar ben nog aan het leren. Weet ik het niet, dan stuur ik je vraag door en antwoordt een collega je per mail.", "Het gesprek wordt bewaard.", "Er ging iets mis. Probeer het zo nog eens.", "Er zijn veel berichten verstuurd vanaf jouw verbinding. Probeer het over een uur nog eens."],
+    en: ["Questions about Refit?", "Ask your question", "Send", "Hi, I am Rick, the AI assistant of Refit. I know Refit well, but I am still learning. If I do not know, I will pass your question on and a colleague will answer you by email.", "The conversation is saved.", "Something went wrong. Please try again in a moment.", "Many messages were sent from your connection. Please try again in an hour."],
+    de: ["Fragen zu Refit?", "Deine Frage", "Senden", "Hallo, ich bin Rick, der KI Assistent von Refit. Ich kenne Refit gut, lerne aber noch. Wenn ich es nicht weiß, leite ich deine Frage weiter und ein Kollege antwortet dir per E-Mail.", "Das Gespräch wird gespeichert.", "Da ist etwas schiefgelaufen. Bitte versuche es gleich noch einmal.", "Von deiner Verbindung wurden viele Nachrichten gesendet. Bitte versuche es in einer Stunde noch einmal."],
+    fr: ["Des questions sur Refit ?", "Posez votre question", "Envoyer", "Bonjour, je suis Rick, l'assistant IA de Refit. Je connais bien Refit, mais j'apprends encore. Si je ne sais pas, je transmets votre question et un collègue vous répond par e-mail.", "La conversation est enregistrée.", "Une erreur s'est produite. Merci de réessayer dans un instant.", "Beaucoup de messages ont été envoyés depuis votre connexion. Merci de réessayer dans une heure."],
+    it: ["Domande su Refit?", "Fai la tua domanda", "Invia", "Ciao, sono Rick, l'assistente IA di Refit. Conosco bene Refit, ma sto ancora imparando. Se non lo so, inoltro la tua domanda e un collega ti risponde via e-mail.", "La conversazione viene salvata.", "Qualcosa è andato storto. Riprova tra un attimo.", "Da questa connessione sono stati inviati molti messaggi. Riprova tra un'ora."],
+    es: ["¿Preguntas sobre Refit?", "Haz tu pregunta", "Enviar", "Hola, soy Rick, el asistente de IA de Refit. Conozco bien Refit, pero sigo aprendiendo. Si no lo sé, reenvío tu pregunta y un compañero te responde por correo.", "La conversación se guarda.", "Algo ha ido mal. Inténtalo de nuevo en un momento.", "Se han enviado muchos mensajes desde tu conexión. Inténtalo de nuevo dentro de una hora."],
+    pl: ["Pytania o Refit?", "Zadaj pytanie", "Wyślij", "Cześć, jestem Rick, asystent AI Refit. Dobrze znam Refit, ale wciąż się uczę. Jeśli nie wiem, przekażę pytanie dalej, a kolega odpowie e-mailem.", "Rozmowa jest zapisywana.", "Coś poszło nie tak. Spróbuj za chwilę.", "Z Twojego połączenia wysłano wiele wiadomości. Spróbuj za godzinę."]
   };
   var lang = (document.documentElement.lang || "nl").slice(0, 2); var t = L[lang] || L.nl;
   var SUB = { nl: "AI assistent van Refit", en: "AI assistant of Refit", de: "KI Assistent von Refit", fr: "assistant IA de Refit", it: "assistente IA di Refit", es: "asistente de IA de Refit", pl: "asystent AI Refit" };
@@ -55,9 +55,9 @@
     add(v, "u"); msgs.push({ role: "user", content: v });
     var w = add("\u2026", "a w");
     fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs }) })
-      .then(function (r) { return r.json(); })
+      .then(function (r) { if (r.status === 429) { var e = new Error("limit"); e.limit = 1; throw e; } return r.json(); })
       .then(function (d) { if (!d.reply) throw 0; msgs.push({ role: "assistant", content: d.reply }); w.className = "a"; w.textContent = d.reply; })
-      .catch(function () { msgs.pop(); w.className = "a"; w.textContent = t[5]; })
+      .catch(function (err) { msgs.pop(); w.className = "a"; w.textContent = err && err.limit ? t[6] : t[5]; })
       .then(function () { busy = false; m.scrollTop = m.scrollHeight; inp.focus(); });
   };
   document.addEventListener("visibilitychange", function () {
