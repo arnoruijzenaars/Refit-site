@@ -14,37 +14,55 @@
     pl: ["Pytania o Refit?", "Zadaj pytanie", "Wyślij", "Cześć, jestem Rick, asystent AI Refit. Dobrze znam Refit, ale wciąż się uczę. Jeśli nie wiem, przekażę pytanie dalej, a kolega odpowie e-mailem.", "Rozmowa jest zapisywana.", "Nie udało się. Spróbuj ponownie później."]
   };
   var lang = (document.documentElement.lang || "nl").slice(0, 2); var t = L[lang] || L.nl;
+  var SUB = { nl: "AI assistent van Refit", en: "AI assistant of Refit", de: "KI Assistent von Refit", fr: "assistant IA de Refit", it: "assistente IA di Refit", es: "asistente de IA de Refit", pl: "asystent AI Refit" };
   var msgs = [], busy = false, sent = false;
   var css = document.createElement("style");
-  css.textContent = "#rc-b{position:fixed;right:16px;bottom:16px;z-index:50;background:#fff;color:#111;border:1px solid #111;padding:10px 14px;font:14px inherit;cursor:pointer}" +
-    "#rc-o{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center}" +
-    "#rc-p{width:min(440px,calc(100vw - 32px));height:min(560px,80vh);background:#fff;color:#111;border:1px solid #111;display:flex;flex-direction:column;font:15px/1.45 inherit}" +
-    "#rc-h{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #111;padding:8px 12px}#rc-x{border:0;background:none;color:#111;font:20px inherit;cursor:pointer}" +
-    "#rc-m{flex:1;overflow:auto;padding:12px}#rc-m p{margin:0 0 10px}#rc-m .u{text-align:right;color:#555}" +
-    "#rc-f{display:flex;border-top:1px solid #111}#rc-f input{flex:1;min-width:0;border:0;padding:12px;font:inherit;font-size:16px;color:#111;background:#fff;border-radius:0}#rc-f button{border:0;border-left:1px solid #111;background:#fff;color:#111;padding:0 14px;font:inherit;cursor:pointer;-webkit-appearance:none;border-radius:0}" +
-    "#rc-n{font-size:11px;color:#777;padding:4px 12px}";
+  css.textContent =
+    "#rc-b,#rc-o,#rc-o *{box-sizing:border-box;font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif}" +
+    "#rc-b{position:fixed;right:16px;bottom:16px;z-index:50;background:#fff;color:#0a0a0a;border:1px solid #0a0a0a;border-radius:0;padding:11px 16px;font-size:14px;cursor:pointer;-webkit-appearance:none}" +
+    "#rc-o{position:fixed;inset:0;z-index:60;background:rgba(10,10,10,.28);display:none;align-items:center;justify-content:center;padding:12px}" +
+    "#rc-p{width:min(440px,100%);height:min(600px,86vh);background:#fff;color:#0a0a0a;border:1px solid #e3e3e3;box-shadow:0 20px 60px rgba(0,0,0,.22);display:flex;flex-direction:column;font-size:15px;line-height:1.5}" +
+    "#rc-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #e3e3e3}" +
+    "#rc-h b{display:block;font-weight:600;font-size:16px;line-height:1.2}#rc-h span{display:block;color:#6f6f6f;font-size:12.5px}" +
+    "#rc-x{border:0;background:none;color:#0a0a0a;font-size:26px;line-height:1;width:36px;height:36px;cursor:pointer;padding:0;-webkit-appearance:none}" +
+    "#rc-m{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}" +
+    "#rc-m p{margin:0;padding:10px 13px;max-width:86%;white-space:pre-wrap;overflow-wrap:anywhere}" +
+    "#rc-m .a{background:#f4f2ee;align-self:flex-start}#rc-m .u{border:1px solid #0a0a0a;align-self:flex-end;background:#fff}#rc-m .w{color:#6f6f6f}" +
+    "#rc-f{display:flex;align-items:center;gap:8px;border-top:1px solid #e3e3e3;padding:6px 8px 6px 16px;margin:0}" +
+    "#rc-f input{flex:1;min-width:0;border:0;outline:0;box-shadow:none;background:transparent;padding:12px 0;font:inherit;font-size:16px;color:#0a0a0a;border-radius:0;-webkit-appearance:none}" +
+    "#rc-f input::placeholder{color:#9a9a9a}" +
+    "#rc-f button{border:0;outline:0;background:none;color:#0a0a0a;font:inherit;font-weight:600;padding:12px;cursor:pointer;-webkit-appearance:none}" +
+    "#rc-f button:after{content:' \\2192';color:#B9871A}" +
+    "#rc-o button:focus-visible{outline:2px solid #B9871A;outline-offset:-2px}" +
+    "#rc-n{font-size:11.5px;color:#9a9a9a;text-align:center;padding:0 16px 10px}";
   document.head.appendChild(css);
-  var b = document.createElement("button"); b.id = "rc-b"; b.textContent = t[0];
+  var b = document.createElement("button"); b.id = "rc-b"; b.type = "button"; b.textContent = t[0];
   var o = document.createElement("div"); o.id = "rc-o";
   var p = document.createElement("div"); p.id = "rc-p"; o.appendChild(p);
-  p.innerHTML = '<div id="rc-h"><span>' + t[0] + '</span><button id="rc-x" type="button" aria-label="Close">×</button></div><div id="rc-m"></div><div id="rc-n"></div><form id="rc-f"><input maxlength="500" autocomplete="off"><button>' + t[2] + '</button></form>';
+  p.setAttribute("role", "dialog");
+  p.innerHTML = '<div id="rc-h"><div><b>Rick</b><span>' + (SUB[lang] || SUB.nl) + '</span></div><button id="rc-x" type="button" aria-label="Close">\u00d7</button></div><div id="rc-m"></div><form id="rc-f"><input maxlength="500" autocomplete="off" enterkeyhint="send"><button>' + t[2] + '</button></form><div id="rc-n"></div>';
   document.body.appendChild(b); document.body.appendChild(o);
-  var m = p.querySelector("#rc-m"), inp = p.querySelector("input"); p.querySelector("#rc-n").textContent = t[4];
-  function add(txt, cls) { var e = document.createElement("p"); e.className = cls; e.textContent = txt; m.appendChild(e); m.scrollTop = m.scrollHeight; }
-  b.onclick = function () { b.style.display = "none"; o.style.display = "flex"; if (!m.children.length) add(t[3], "a"); inp.focus(); };
-  p.querySelector("#rc-x").onclick = function () { o.style.display = "none"; b.style.display = ""; };
+  var m = p.querySelector("#rc-m"), inp = p.querySelector("input"); inp.placeholder = t[1]; p.querySelector("#rc-n").textContent = t[4];
+  function add(txt, cls) { var e = document.createElement("p"); e.className = cls; e.textContent = txt; m.appendChild(e); m.scrollTop = m.scrollHeight; return e; }
+  function open() { b.style.display = "none"; o.style.display = "flex"; if (!m.children.length) add(t[3], "a"); setTimeout(function () { inp.focus(); }, 50); }
+  function close() { o.style.display = "none"; b.style.display = ""; }
+  b.onclick = open;
+  p.querySelector("#rc-x").onclick = close;
+  o.onclick = function (e) { if (e.target === o) close(); };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && o.style.display === "flex") close(); });
   p.querySelector("form").onsubmit = function (e) {
     e.preventDefault(); var v = inp.value.trim(); if (!v || busy) return; inp.value = ""; busy = true;
     add(v, "u"); msgs.push({ role: "user", content: v });
+    var w = add("\u2026", "a w");
     fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs }) })
       .then(function (r) { return r.json(); })
-      .then(function (d) { if (!d.reply) throw 0; msgs.push({ role: "assistant", content: d.reply }); add(d.reply, "a"); })
-      .catch(function () { msgs.pop(); add(t[5], "a"); })
-      .then(function () { busy = false; });
+      .then(function (d) { if (!d.reply) throw 0; msgs.push({ role: "assistant", content: d.reply }); w.className = "a"; w.textContent = d.reply; })
+      .catch(function () { msgs.pop(); w.className = "a"; w.textContent = t[5]; })
+      .then(function () { busy = false; m.scrollTop = m.scrollHeight; inp.focus(); });
   };
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState !== "hidden" || sent || !msgs.length || msgs[msgs.length - 1].role !== "assistant") return;
-    sent = true; // transcript naar Arno; de laatste bot reactie wordt weggelaten omdat de server een bezoekerbericht als laatste eist
+    sent = true;
     var out = msgs.concat([{ role: "user", content: "(einde gesprek)" }]);
     navigator.sendBeacon(API, new Blob([JSON.stringify({ messages: out, done: true })], { type: "text/plain" }));
   });
