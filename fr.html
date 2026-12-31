@@ -269,7 +269,7 @@ body.bar .proof{display:none}
     <h1 data-t="h1">Remplacez votre douille E27 par une LED intégrée.</h1>
     <div class="side">
       <p data-t="sub">Refit est un module LED intégré pour le marché professionnel. Il remplace la douille E27 de votre éclairage existant ou nouveau. Vous le raccordez à des systèmes de commande comme Casambi et DALI, et il est disponible avec différents drivers.</p>
-      <div class="acts"><a class="btn" href="#samenstellen" data-t="cta">Configurez votre Refit</a><a class="tl" href="#offerte" data-t="quoteLink">Grand projet ? Demandez un devis</a></div>
+      <div class="acts"><a class="btn" href="#samenstellen" data-t="cta">Configurez votre Refit</a><a class="tl" href="#samenstellen" data-t="quoteLink">Grand projet ? Demandez un devis</a></div>
     </div>
   </div>
   <figure class="heroimg"><img src="img/p01-alu.jpg" alt="Frama"></figure>
@@ -878,7 +878,7 @@ document.addEventListener("click",e=>{
   else if(b.id==="plus")setQty(S.qty+1);
   else if(b.id==="buy"){S.how=true;render();document.getElementById("how").scrollIntoView({block:"nearest"})}
   else if(b.id==="barBuy"){S.how=true;render();document.getElementById("how").scrollIntoView({block:"center"})}
-  else if(b.id==="qBtn"){const f=document.getElementById("qf");f.style.display="";f.elements.company.focus({preventScroll:false})}
+  else if(b.id==="qBtn"){document.getElementById("samenstellen").scrollIntoView({behavior:"smooth",block:"start"})}/* quote form only opens from the buttons in the configurator, after the visitor has made their choices */
 });
 (function(){
   if(!("IntersectionObserver" in window))return;
