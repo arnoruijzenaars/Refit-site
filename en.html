@@ -7,6 +7,11 @@
 <link rel="canonical" href="https://refit.lighting/en.html">
 <link rel="alternate" hreflang="nl" href="https://refit.lighting/">
 <link rel="alternate" hreflang="en" href="https://refit.lighting/en.html">
+<link rel="alternate" hreflang="de" href="https://refit.lighting/de.html">
+<link rel="alternate" hreflang="fr" href="https://refit.lighting/fr.html">
+<link rel="alternate" hreflang="it" href="https://refit.lighting/it.html">
+<link rel="alternate" hreflang="es" href="https://refit.lighting/es.html">
+<link rel="alternate" hreflang="pl" href="https://refit.lighting/pl.html">
 <link rel="alternate" hreflang="x-default" href="https://refit.lighting/">
 <meta name="claude:search" content="Second clickable design proposal for the homepage of Refit, an integrated LED fitting that replaces an E27 fitting, for business customers. Black and white, calm sans-serif, one wide interior photo under a short headline, a wall of project photos from lighting brands, then a configurator with live article number, ordering steps, technical data and questions. Dutch and English. Example values only, not a live shop.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -42,9 +47,13 @@ header .w{display:flex;align-items:center;justify-content:space-between;height:6
 nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);font-size:14px}
 nav a{text-decoration:none}
 nav a.l:hover{text-decoration:underline;text-underline-offset:4px}
-.lang{display:flex;gap:2px}
-.lang button{font:inherit;font-size:13px;background:none;border:0;color:var(--mute);cursor:pointer;padding:6px 5px}
-.lang button.on{color:var(--ink);font-weight:600}
+.lang{position:relative}
+.lang button{font:inherit;font-size:13px;font-weight:600;letter-spacing:.02em;background:none;border:0;color:var(--ink);cursor:pointer;padding:8px 4px;display:flex;align-items:center;gap:6px}
+.lang ul{display:none;position:absolute;right:-6px;top:100%;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid var(--ink);min-width:150px;z-index:30}
+.lang.open ul{display:block}
+.lang li a{display:block;padding:9px 16px;font-size:14px;color:var(--ink);text-decoration:none}
+.lang li a:hover{background:#f2f2f2}
+.lang li a.on{font-weight:600}
 .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:15px;font-weight:500;min-height:48px;padding:0 26px;background:var(--paper);color:var(--ink);border:1px solid var(--ink);text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
 .btn:hover{background:#f2f2f2;color:var(--ink)}
 .btn.s{min-height:38px;padding:0 16px;font-size:14px}
@@ -250,7 +259,7 @@ body.bar .proof{display:none}
     <a class="l" href="#merken" data-t="n2">Brands</a>
     <a class="l" href="#techniek" data-t="n3">Technical</a>
     <a class="l" href="#vragen" data-t="n4">Questions</a>
-    <span class="lang"><button type="button" data-l="nl" class="">NL</button><button type="button" data-l="en" class="on">EN</button></span>
+    <div class="lang" id="lang"><button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span id="langCur">EN</span><svg width="9" height="6" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></button><ul id="langList"><li><a href="index.html" hreflang="nl" data-l="nl">Nederlands</a></li><li><a href="en.html" hreflang="en" data-l="en" class="on">English</a></li><li><a href="de.html" hreflang="de" data-l="de">Deutsch</a></li><li><a href="fr.html" hreflang="fr" data-l="fr">Français</a></li><li><a href="it.html" hreflang="it" data-l="it">Italiano</a></li><li><a href="es.html" hreflang="es" data-l="es">Español</a></li><li><a href="pl.html" hreflang="pl" data-l="pl">Polski</a></li></ul></div>
   </nav>
 </div></header>
 
@@ -273,7 +282,7 @@ body.bar .proof{display:none}
   </div>
 </div>
 
-<section class="sketch"><div class="w"><picture class="sk sk-nl"><source media="(max-width:700px)" srcset="img/schets-staand-nl.webp"><img src="img/schets-liggend-nl.webp" alt="Schets: een gewone E27 fitting met peertje wordt gewisseld voor de Refit geïntegreerde LED fitting, met of zonder glazen bol. De kap kan blijven hangen." width="2150" height="880" loading="lazy"></picture><picture class="sk sk-en"><source media="(max-width:700px)" srcset="img/schets-staand-en.webp"><img src="img/schets-liggend-en.webp" alt="Sketch: an E27 socket with bulb is swapped for the Refit integrated LED fitting, with or without glass globe. The shade can stay in place." width="2150" height="880" loading="lazy"></picture></div></section>
+<section class="sketch"><div class="w"><picture class="sk" id="sk"><source media="(max-width:700px)" srcset="img/schets-staand-en.webp"><img src="img/schets-liggend-en.webp" alt="Sketch: an E27 socket with bulb is swapped for the Refit integrated LED fitting, with or without glass globe. The shade can stay in place." width="2150" height="880" loading="lazy"></picture></div></section>
 
 <section><div class="w">
   <h2 data-t="whyH">Why Refit.</h2>
@@ -407,7 +416,7 @@ own:"Refit is onderdeel van Ledlabel.",
 fo1:"Bestellen",fo1l:["Samenstellen","Offerte aanvragen","Levering en verzendkosten"],
 fo2:"Product",fo2l:["Technische gegevens","Downloads","Drivers en besturing"],
 fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · btw NL856404809B01","<a href=\"https://www.ledlabel.nl/contact/\">Contact</a>"],
-proof:"Ontwerpvoorstel 2. Geen webshop. Wat een stippellijn heeft is een voorbeeld of nog niet bekend."
+skAlt:"Schets: een gewone E27 fitting met peertje wordt gewisseld voor de Refit geïntegreerde LED fitting, met of zonder glazen bol. De kap kan blijven hangen.",langAria:"Taal"
 },
 en:{
 n1:"Configure",n2:"Brands",n3:"Technical",n4:"Questions",order:"Order",quote:"Request a quote",
@@ -443,11 +452,194 @@ own:"Refit is part of Ledlabel.",
 fo1:"Ordering",fo1l:["Configure","Request a quote","Delivery and shipping"],
 fo2:"Product",fo2l:["Technical data","Downloads","Drivers and control"],
 fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","CoC 66124301 · VAT NL856404809B01","<a href=\"https://www.ledlabel.nl/contact/\">Contact</a>"],
-proof:"Design proposal 2. Not a shop. Anything with a dotted line is an example or not yet known."
-}};
+skAlt:"Sketch: an E27 socket with bulb is swapped for the Refit integrated LED fitting, with or without glass globe. The shade can stay in place.",langAria:"Language"
+},
+de:{
+n1:"Konfigurieren",n2:"Marken",n3:"Technik",n4:"Fragen",order:"Bestellen",quote:"Angebot anfragen",
+h1:"Ersetze deine E27-Fassung durch integrierte LED.",
+sub:"Refit ist ein integriertes LED-Modul für den professionellen Markt. Es ersetzt die E27-Fassung in deiner bestehenden oder neuen Beleuchtung. Du schließt es an Steuerungen wie Casambi und DALI an, und es ist mit verschiedenen Treibern lieferbar.",
+cta:"Konfiguriere dein Refit",quoteLink:"Großes Projekt? Angebot anfragen",
+cap:"Frama",capShort:"Illustration",vSide:"Seitenansicht",vUnder:"Von unten",lOff:"Licht aus",lOn:"Licht an",vAria:"Ansicht",brH:"Diese Marken arbeiten bereits mit Refit.",
+f1a:"Sofort ab Lager in den Niederlanden lieferbar.",f1b:"",
+f2a:"Nur für Leuchtenmarken und Lichtprofis.",f2b:"",
+f3a:"Lieferung ab 10 Stück.",f3b:"",f4a:"Kabelfarbe, Kabellänge, Farbtemperatur, Leistung und Treiber wählst du selbst.",
+whyH:"Warum Refit.",
+w1h:"Nachhaltig",w1p:"Ersetze deine bestehende E27-Fassung durch das integrierte LED-Modul von Refit. Du nutzt deinen vorhandenen Schirm einfach weiter, jetzt mit vollständig integrierter LED. Oder biete Refit als zusätzliche Option zu deiner Leuchtenkollektion an, für größere Projekte, die integrierte LED verlangen.",w1s:"",
+w2h:"Bereit für alle Steuerungssysteme",w2p:"Mit dem passenden Treiber funktioniert Refit mit Hausautomation und mit Systemen wie Casambi und DALI.",w2s:X("Die Übersicht der Treiber und Systeme folgt."),
+cfgH:"Konfiguriere dein Refit.",cfgL:"",
+gColor:"Kabelfarbe",gCable:"Kabellänge",gBulb:"Glaskugel",gK:"Lichtfarbe",gLm:"Leistung",gDrv:"Treiber",
+white:"Weiß",black:"Schwarz",none:"Ohne",withB:"Mit",bulbS:X("Ø 95 mm"),lmS1:"1,5 W",lmS2:"3 W",lmS3:"5 W",
+cReq:"Auf Anfrage",d0:"Standard",d1:"Casambi",d1s:X("Beispiel"),d3:"DALI",d2:"Andere",d2s:"auf Anfrage",oColor:"Andere Farbe",oCable:"Andere Länge",oBulb:"Andere Kugel",oK:"Andere Lichtfarbe",oLm:"Andere Leistung",oDrv:"Anderer Treiber",
+lArt:"Artikelnummer",lCert:"Zertifizierung",lStock:"Lieferzeit",lStockV:"Ab Lager",lUnit:"Pro Stück, zzgl. MwSt.",exTag:"Beispielpreis",lQty:"Menge (mindestens 10)",lTotal:"Gesamt zzgl. MwSt. und Versand",lTotalS:"Gesamt zzgl. MwSt.",
+ship:"Die Versandkosten kommen separat hinzu.",
+howH:"So funktioniert das Bestellen",
+how1:"Handelsregisternummer eintragen, oder USt-IdNr. außerhalb der Niederlande.",
+how2:"Lieferadresse wählen. Die Versandkosten werden angezeigt.",
+how3:"Online bezahlen, oder auf Rechnung nach Anfrage.",
+how4:"Ledlabel liefert ab Lager.",
+howN:"Gib deine Daten ein und sende deine Bestellung ab. Wir bestätigen sie per E-Mail, mit dem endgültigen Preis und den Versandkosten. Es wird noch nichts bezahlt.",fCo:"Firmenname",fReg:"Handelsregisternummer, oder USt-IdNr. außerhalb der Niederlande",fName:"Ansprechpartner",fMail:"E-Mail-Adresse",fTel:"Telefon (optional)",fAddr:"Lieferadresse",fNote:"Anmerkung (optional)",fSend:"Bestellung absenden",fSending:"Einen Moment…",fOk:"Danke. Deine Bestellung ist eingegangen. Wir bestätigen sie per E-Mail.",fErr:"Das Absenden hat nicht geklappt. Versuche es gleich noch einmal, oder schreibe uns.",fMiss:"Bitte fülle alle Pflichtfelder aus.",fOff:"Das Bestellformular ist noch nicht verbunden.",howOld:"Dies ist ein Entwurf. Es wird nichts bestellt und nichts bezahlt.",
+teH:"Technische Daten.",teL:"Mit den Dokumenten als Download.",
+spec:[["Anschluss","E27"],["Ausführung","Silberfarben"],["Kabelfarbe","Weiß oder schwarz"],["Kabellänge","2 m oder 5 m, andere Längen auf Anfrage"],["Zertifizierung","CE"],["Glaskugel","Optional, "+X("Ø 95 mm")],["Lichtfarbe",X("2700 K, 3000 K oder 4000 K")],["Leistung","Drei Stufen, "+X("Werte folgen")],["Treiber",X("Folgt")],["Lebensdauer",X("Folgt")],["Garantie",X("Folgt")]],
+dl:["Produktblatt","Maßzeichnung","Montageanleitung",["Dialux-Dateien","Auf Anfrage"]],soon:"folgt",
+qCfgH:"Deine Auswahl",qWish:"dein Wunsch",qNone:"nicht ausgefüllt",qOther:"Andere (auf Anfrage)",qH:"Großes Projekt?",qL:"Für ein Hotel, ein Büro oder eine Serie erstellen wir ein Angebot, mit dem Treiber, der zu deiner Steuerung passt.",qMsg:"",qProj:"Erzähle kurz vom Projekt (Menge, Steuerung wie Casambi oder DALI, bis wann benötigt)",qSend:"Angebot anfragen",qOk:"Danke. Deine Anfrage ist eingegangen. Wir nehmen Kontakt mit dir auf.",
+faqH:"Häufige Fragen.",
+faq:[["Kann ich als Privatperson bestellen?","Ja, über deinen Lichtfachhändler. Er bestellt bei uns."],["Was brauche ich zum Bestellen?","Eine Handelsregisternummer, oder eine USt-IdNr. außerhalb der Niederlande."],["Wie schnell liefert ihr?","Ab Lager. Die Lieferzeit steht bei jeder Ausführung."],["Was kostet der Versand?","Er kommt zum Preis hinzu. "+X("Die Tarife pro Land folgen.")],["Kann ich auf Rechnung zahlen?","Ja, nach Anfrage. "+X("Die Bedingungen folgen.")],["Wer liefert?","Ledlabel."]],
+own:"Refit gehört zu Ledlabel.",
+fo1:"Bestellen",fo1l:["Konfigurieren","Angebot anfragen","Lieferung und Versandkosten"],
+fo2:"Produkt",fo2l:["Technische Daten","Downloads","Treiber und Steuerung"],
+fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · USt-IdNr. NL856404809B01","<a href=\"https://www.ledlabel.nl/contact/\">Kontakt</a>"],
+skAlt:"Skizze: eine normale E27-Fassung mit Glühbirne wird gegen das integrierte LED-Modul von Refit getauscht, mit oder ohne Glaskugel. Der Schirm kann hängen bleiben.",langAria:"Sprache"
+},
+fr:{
+n1:"Configurer",n2:"Marques",n3:"Technique",n4:"Questions",order:"Commander",quote:"Demander un devis",
+h1:"Remplacez votre douille E27 par une LED intégrée.",
+sub:"Refit est un module LED intégré pour le marché professionnel. Il remplace la douille E27 de votre éclairage existant ou nouveau. Vous le raccordez à des systèmes de commande comme Casambi et DALI, et il est disponible avec différents drivers.",
+cta:"Configurez votre Refit",quoteLink:"Grand projet ? Demandez un devis",
+cap:"Frama",capShort:"Illustration",vSide:"Vue latérale",vUnder:"Dessous",lOff:"Éteint",lOn:"Allumé",vAria:"Vue",brH:"Ces marques travaillent déjà avec Refit.",
+f1a:"Livraison immédiate depuis le stock aux Pays-Bas.",f1b:"",
+f2a:"Uniquement pour les marques d'éclairage et les professionnels de l'éclairage.",f2b:"",
+f3a:"Livraison à partir de 10 pièces.",f3b:"",f4a:"Choisissez vous-même la couleur et la longueur du câble, la température de couleur, la puissance et le driver.",
+whyH:"Pourquoi Refit.",
+w1h:"Durable",w1p:"Remplacez votre douille E27 existante par le module LED intégré Refit. Vous gardez votre abat-jour, désormais avec une LED entièrement intégrée. Ou proposez Refit en option avec votre collection de luminaires, pour les grands projets qui demandent de la LED intégrée.",w1s:"",
+w2h:"Prêt pour tous les systèmes de commande",w2p:"Avec le bon driver, Refit fonctionne avec la domotique et avec des systèmes comme Casambi et DALI.",w2s:X("Le récapitulatif des drivers et des systèmes suivra."),
+cfgH:"Configurez votre Refit.",cfgL:"",
+gColor:"Couleur du câble",gCable:"Longueur du câble",gBulb:"Globe en verre",gK:"Couleur de lumière",gLm:"Puissance",gDrv:"Driver",
+white:"Blanc",black:"Noir",none:"Sans",withB:"Avec",bulbS:X("Ø 95 mm"),lmS1:"1,5 W",lmS2:"3 W",lmS3:"5 W",
+cReq:"Sur demande",d0:"Standard",d1:"Casambi",d1s:X("exemple"),d3:"DALI",d2:"Autre",d2s:"sur demande",oColor:"Autre couleur",oCable:"Autre longueur",oBulb:"Autre globe",oK:"Autre couleur de lumière",oLm:"Autre puissance",oDrv:"Autre driver",
+lArt:"Référence",lCert:"Certification",lStock:"Délai de livraison",lStockV:"Sur stock",lUnit:"Par pièce, HT",exTag:"prix indicatif",lQty:"Quantité (minimum 10)",lTotal:"Total HT, hors livraison",lTotalS:"Total HT",
+ship:"Les frais d'expédition sont facturés en plus.",
+howH:"Comment commander",
+how1:"Indiquez votre numéro d'entreprise, ou votre numéro de TVA hors des Pays-Bas.",
+how2:"Choisissez l'adresse de livraison. Les frais d'expédition sont indiqués.",
+how3:"Payez en ligne, ou sur facture sur demande.",
+how4:"Ledlabel expédie depuis le stock.",
+howN:"Renseignez vos coordonnées et envoyez votre commande. Nous la confirmons par e-mail, avec le prix définitif et les frais d'expédition. Rien n'est encore payé.",fCo:"Nom de l'entreprise",fReg:"Numéro d'entreprise, ou numéro de TVA hors des Pays-Bas",fName:"Personne de contact",fMail:"Adresse e-mail",fTel:"Téléphone (facultatif)",fAddr:"Adresse de livraison",fNote:"Remarque (facultatif)",fSend:"Envoyer la commande",fSending:"Un instant…",fOk:"Merci. Votre commande nous est bien parvenue. Nous la confirmons par e-mail.",fErr:"L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-nous.",fMiss:"Veuillez remplir tous les champs obligatoires.",fOff:"Le formulaire de commande n'est pas encore connecté.",howOld:"Ceci est une maquette. Rien n'est commandé et rien n'est payé.",
+teH:"Caractéristiques techniques.",teL:"Avec les documents à télécharger.",
+spec:[["Raccordement","E27"],["Finition","Argent"],["Couleur du câble","Blanc ou noir"],["Longueur du câble","2 m ou 5 m, autres longueurs sur demande"],["Certification","CE"],["Globe en verre","En option, "+X("Ø 95 mm")],["Couleur de lumière",X("2700 K, 3000 K ou 4000 K")],["Puissance","Trois niveaux, "+X("valeurs à venir")],["Drivers",X("À venir")],["Durée de vie",X("À venir")],["Garantie",X("À venir")]],
+dl:["Fiche produit","Plan coté","Notice de montage",["Fichiers Dialux","Sur demande"]],soon:"à venir",
+qCfgH:"Votre sélection",qWish:"votre souhait",qNone:"non renseigné",qOther:"Autre (sur demande)",qH:"Grand projet ?",qL:"Pour un hôtel, un bureau ou une série, nous établissons un devis, avec le driver adapté à votre système de commande.",qMsg:"",qProj:"Parlez-nous brièvement du projet (quantité, commande comme Casambi ou DALI, échéance)",qSend:"Demander un devis",qOk:"Merci. Votre demande nous est bien parvenue. Nous vous contactons.",
+faqH:"Questions fréquentes.",
+faq:[["Puis-je commander en tant que particulier ?","Oui, par l'intermédiaire de votre spécialiste en éclairage. Il commande chez nous."],["De quoi ai-je besoin pour commander ?","D'un numéro d'entreprise, ou d'un numéro de TVA hors des Pays-Bas."],["Quel est votre délai de livraison ?","Depuis le stock. Le délai est indiqué pour chaque version."],["Combien coûte l'expédition ?","Elle s'ajoute au prix. "+X("Les tarifs par pays suivront.")],["Puis-je payer sur facture ?","Oui, sur demande. "+X("Les conditions suivront.")],["Qui livre ?","Ledlabel."]],
+own:"Refit fait partie de Ledlabel.",
+fo1:"Commander",fo1l:["Configurer","Demander un devis","Livraison et frais d'expédition"],
+fo2:"Produit",fo2l:["Caractéristiques techniques","Téléchargements","Drivers et commande"],
+fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · TVA NL856404809B01","<a href=\"https://www.ledlabel.nl/contact/\">Contact</a>"],
+skAlt:"Croquis : une douille E27 classique avec ampoule est remplacée par le module LED intégré Refit, avec ou sans globe en verre. L'abat-jour peut rester en place.",langAria:"Langue"
+},
+it:{
+n1:"Configura",n2:"Marchi",n3:"Tecnica",n4:"Domande",order:"Ordina",quote:"Richiedi un preventivo",
+h1:"Sostituisci il tuo portalampada E27 con LED integrato.",
+sub:"Refit è un modulo LED integrato per il mercato professionale. Sostituisce il portalampada E27 nella tua illuminazione esistente o nuova. Lo colleghi a sistemi di controllo come Casambi e DALI ed è disponibile con diversi driver.",
+cta:"Configura il tuo Refit",quoteLink:"Grande progetto? Richiedi un preventivo",
+cap:"Frama",capShort:"Illustrazione",vSide:"Vista laterale",vUnder:"Dal basso",lOff:"Spento",lOn:"Acceso",vAria:"Vista",brH:"Questi marchi lavorano già con Refit.",
+f1a:"Disponibile subito a magazzino nei Paesi Bassi.",f1b:"",
+f2a:"Solo per marchi di illuminazione e professionisti dell'illuminazione.",f2b:"",
+f3a:"Consegna da 10 pezzi.",f3b:"",f4a:"Scegli tu colore e lunghezza del cavo, temperatura di colore, potenza e driver.",
+whyH:"Perché Refit.",
+w1h:"Sostenibile",w1p:"Sostituisci il tuo portalampada E27 con il modulo LED integrato Refit. Continui a usare il tuo paralume, ora con LED completamente integrato. Oppure offri Refit come opzione aggiuntiva alla tua collezione di illuminazione, per i progetti più grandi che richiedono LED integrato.",w1s:"",
+w2h:"Pronto per tutti i sistemi di controllo",w2p:"Con il driver giusto, Refit funziona con la domotica e con sistemi come Casambi e DALI.",w2s:X("Il quadro dei driver e dei sistemi seguirà."),
+cfgH:"Configura il tuo Refit.",cfgL:"",
+gColor:"Colore del cavo",gCable:"Lunghezza del cavo",gBulb:"Globo in vetro",gK:"Colore della luce",gLm:"Potenza",gDrv:"Driver",
+white:"Bianco",black:"Nero",none:"Senza",withB:"Con",bulbS:X("Ø 95 mm"),lmS1:"1,5 W",lmS2:"3 W",lmS3:"5 W",
+cReq:"Su richiesta",d0:"Standard",d1:"Casambi",d1s:X("esempio"),d3:"DALI",d2:"Altro",d2s:"su richiesta",oColor:"Altro colore",oCable:"Altra lunghezza",oBulb:"Altro globo",oK:"Altro colore della luce",oLm:"Altra potenza",oDrv:"Altro driver",
+lArt:"Codice articolo",lCert:"Certificazione",lStock:"Consegna",lStockV:"Da magazzino",lUnit:"Al pezzo, IVA esclusa",exTag:"prezzo indicativo",lQty:"Quantità (minimo 10)",lTotal:"Totale IVA e spedizione escluse",lTotalS:"Totale IVA esclusa",
+ship:"Le spese di spedizione si aggiungono.",
+howH:"Come ordinare",
+how1:"Inserisci il numero di registro delle imprese, oppure la partita IVA fuori dai Paesi Bassi.",
+how2:"Scegli l'indirizzo di consegna. Le spese di spedizione sono indicate.",
+how3:"Paga online, oppure con fattura su richiesta.",
+how4:"Ledlabel spedisce da magazzino.",
+howN:"Compila i tuoi dati e invia l'ordine. Lo confermiamo via e-mail, con il prezzo definitivo e le spese di spedizione. Per ora non si paga ancora nulla.",fCo:"Nome dell'azienda",fReg:"Numero di registro delle imprese, oppure partita IVA fuori dai Paesi Bassi",fName:"Persona di contatto",fMail:"Indirizzo e-mail",fTel:"Telefono (facoltativo)",fAddr:"Indirizzo di consegna",fNote:"Nota (facoltativo)",fSend:"Invia l'ordine",fSending:"Un attimo…",fOk:"Grazie. Il tuo ordine è arrivato. Lo confermiamo via e-mail.",fErr:"Invio non riuscito. Riprova tra un momento, oppure scrivici.",fMiss:"Compila tutti i campi obbligatori.",fOff:"Il modulo d'ordine non è ancora collegato.",howOld:"Questa è una bozza. Non si ordina e non si paga nulla.",
+teH:"Dati tecnici.",teL:"Con i documenti da scaricare.",
+spec:[["Attacco","E27"],["Finitura","Argento"],["Colore del cavo","Bianco o nero"],["Lunghezza del cavo","2 m o 5 m, altre lunghezze su richiesta"],["Certificazione","CE"],["Globo in vetro","Opzionale, "+X("Ø 95 mm")],["Colore della luce",X("2700 K, 3000 K o 4000 K")],["Potenza","Tre livelli, "+X("valori in arrivo")],["Driver",X("In arrivo")],["Durata",X("In arrivo")],["Garanzia",X("In arrivo")]],
+dl:["Scheda prodotto","Disegno quotato","Istruzioni di montaggio",["File Dialux","Su richiesta"]],soon:"in arrivo",
+qCfgH:"Le tue scelte",qWish:"il tuo desiderio",qNone:"non compilato",qOther:"Altro (su richiesta)",qH:"Grande progetto?",qL:"Per un hotel, un ufficio o una serie prepariamo un preventivo, con il driver adatto al tuo sistema di controllo.",qMsg:"",qProj:"Raccontaci brevemente il progetto (quantità, controllo come Casambi o DALI, quando serve)",qSend:"Richiedi un preventivo",qOk:"Grazie. La tua richiesta è arrivata. Ti contatteremo.",
+faqH:"Domande frequenti.",
+faq:[["Posso ordinare come privato?","Sì, tramite il tuo specialista dell'illuminazione. Lui ordina da noi."],["Che cosa mi serve per ordinare?","Un numero di registro delle imprese, oppure una partita IVA fuori dai Paesi Bassi."],["Quanto velocemente consegnate?","Da magazzino. Il tempo di consegna è indicato per ogni versione."],["Quanto costa la spedizione?","Si aggiunge al prezzo. "+X("Le tariffe per paese seguiranno.")],["Posso pagare con fattura?","Sì, su richiesta. "+X("Le condizioni seguiranno.")],["Chi consegna?","Ledlabel."]],
+own:"Refit fa parte di Ledlabel.",
+fo1:"Ordinare",fo1l:["Configura","Richiedi un preventivo","Consegna e spese di spedizione"],
+fo2:"Prodotto",fo2l:["Dati tecnici","Download","Driver e controllo"],
+fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · P. IVA NL856404809B01","<a href=\"https://www.ledlabel.nl/contact/\">Contatti</a>"],
+skAlt:"Schizzo: un normale portalampada E27 con lampadina viene sostituito dal modulo LED integrato Refit, con o senza globo in vetro. Il paralume può restare dov'è.",langAria:"Lingua"
+},
+es:{
+n1:"Configurar",n2:"Marcas",n3:"Técnica",n4:"Preguntas",order:"Pedir",quote:"Solicitar presupuesto",
+h1:"Sustituye tu portalámparas E27 por LED integrado.",
+sub:"Refit es un módulo LED integrado para el mercado profesional. Sustituye el portalámparas E27 de tu iluminación existente o nueva. Lo conectas a sistemas de control como Casambi y DALI, y está disponible con distintos drivers.",
+cta:"Configura tu Refit",quoteLink:"¿Proyecto grande? Solicita un presupuesto",
+cap:"Frama",capShort:"Ilustración",vSide:"Vista lateral",vUnder:"Desde abajo",lOff:"Apagada",lOn:"Encendida",vAria:"Vista",brH:"Estas marcas ya trabajan con Refit.",
+f1a:"Entrega inmediata desde stock en los Países Bajos.",f1b:"",
+f2a:"Solo para marcas de iluminación y profesionales de la iluminación.",f2b:"",
+f3a:"Entrega a partir de 10 unidades.",f3b:"",f4a:"Elige tú mismo el color y la longitud del cable, la temperatura de color, la potencia y el driver.",
+whyH:"Por qué Refit.",
+w1h:"Sostenible",w1p:"Sustituye tu portalámparas E27 por el módulo LED integrado de Refit. Sigues usando tu pantalla de siempre, ahora con LED totalmente integrado. O ofrece Refit como opción adicional en tu colección de iluminación, para proyectos más grandes que piden LED integrado.",w1s:"",
+w2h:"Listo para todos los sistemas de control",w2p:"Con el driver adecuado, Refit funciona con domótica y con sistemas como Casambi y DALI.",w2s:X("El resumen de drivers y sistemas llegará más adelante."),
+cfgH:"Configura tu Refit.",cfgL:"",
+gColor:"Color del cable",gCable:"Longitud del cable",gBulb:"Globo de vidrio",gK:"Color de la luz",gLm:"Potencia",gDrv:"Driver",
+white:"Blanco",black:"Negro",none:"Sin",withB:"Con",bulbS:X("Ø 95 mm"),lmS1:"1,5 W",lmS2:"3 W",lmS3:"5 W",
+cReq:"A consultar",d0:"Estándar",d1:"Casambi",d1s:X("ejemplo"),d3:"DALI",d2:"Otro",d2s:"a consultar",oColor:"Otro color",oCable:"Otra longitud",oBulb:"Otro globo",oK:"Otro color de luz",oLm:"Otra potencia",oDrv:"Otro driver",
+lArt:"Referencia",lCert:"Certificación",lStock:"Entrega",lStockV:"Desde stock",lUnit:"Por unidad, sin IVA",exTag:"precio de ejemplo",lQty:"Cantidad (mínimo 10)",lTotal:"Total sin IVA ni envío",lTotalS:"Total sin IVA",
+ship:"Los gastos de envío se añaden aparte.",
+howH:"Cómo se pide",
+how1:"Introduce el número de registro mercantil de tu empresa, o el número de IVA fuera de los Países Bajos.",
+how2:"Elige la dirección de entrega. Se indican los gastos de envío.",
+how3:"Paga en línea, o con factura bajo petición.",
+how4:"Ledlabel envía desde stock.",
+howN:"Rellena tus datos y envía el pedido. Lo confirmamos por correo, con el precio definitivo y los gastos de envío. Todavía no se paga nada.",fCo:"Nombre de la empresa",fReg:"Número de registro mercantil, o número de IVA fuera de los Países Bajos",fName:"Persona de contacto",fMail:"Correo electrónico",fTel:"Teléfono (opcional)",fAddr:"Dirección de entrega",fNote:"Observaciones (opcional)",fSend:"Enviar pedido",fSending:"Un momento…",fOk:"Gracias. Hemos recibido tu pedido. Lo confirmamos por correo.",fErr:"No se ha podido enviar. Inténtalo de nuevo en un momento, o escríbenos.",fMiss:"Rellena todos los campos obligatorios.",fOff:"El formulario de pedido todavía no está conectado.",howOld:"Esto es un diseño. No se pide ni se paga nada.",
+teH:"Datos técnicos.",teL:"Con los documentos para descargar.",
+spec:[["Conexión","E27"],["Acabado","Plateado"],["Color del cable","Blanco o negro"],["Longitud del cable","2 m o 5 m, otras longitudes bajo petición"],["Certificación","CE"],["Globo de vidrio","Opcional, "+X("Ø 95 mm")],["Color de la luz",X("2700 K, 3000 K o 4000 K")],["Potencia","Tres niveles, "+X("valores pendientes")],["Drivers",X("Pendiente")],["Vida útil",X("Pendiente")],["Garantía",X("Pendiente")]],
+dl:["Ficha de producto","Plano acotado","Instrucciones de montaje",["Archivos Dialux","Bajo petición"]],soon:"pendiente",
+qCfgH:"Tu selección",qWish:"tu deseo",qNone:"sin rellenar",qOther:"Otro (a consultar)",qH:"¿Proyecto grande?",qL:"Para un hotel, una oficina o una serie preparamos un presupuesto, con el driver que encaje con tu sistema de control.",qMsg:"",qProj:"Cuéntanos brevemente el proyecto (cantidad, control como Casambi o DALI, cuándo se necesita)",qSend:"Solicitar presupuesto",qOk:"Gracias. Hemos recibido tu solicitud. Nos pondremos en contacto contigo.",
+faqH:"Preguntas frecuentes.",
+faq:[["¿Puedo pedir como particular?","Sí, a través de tu especialista en iluminación. Él nos hace el pedido."],["¿Qué necesito para pedir?","Un número de registro mercantil, o un número de IVA fuera de los Países Bajos."],["¿Con qué rapidez entregáis?","Desde stock. El plazo de entrega figura en cada versión."],["¿Cuánto cuesta el envío?","Se suma al precio. "+X("Las tarifas por país llegarán más adelante.")],["¿Puedo pagar con factura?","Sí, bajo petición. "+X("Las condiciones llegarán más adelante.")],["¿Quién entrega?","Ledlabel."]],
+own:"Refit forma parte de Ledlabel.",
+fo1:"Pedir",fo1l:["Configurar","Solicitar presupuesto","Entrega y gastos de envío"],
+fo2:"Producto",fo2l:["Datos técnicos","Descargas","Drivers y control"],
+fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · IVA NL856404809B01","<a href=\"https://www.ledlabel.nl/contact/\">Contacto</a>"],
+skAlt:"Boceto: un portalámparas E27 normal con bombilla se cambia por el módulo LED integrado de Refit, con o sin globo de vidrio. La pantalla puede quedarse.",langAria:"Idioma"
+},
+pl:{
+n1:"Konfiguracja",n2:"Marki",n3:"Dane techniczne",n4:"Pytania",order:"Zamów",quote:"Zapytaj o ofertę",
+h1:"Wymień oprawkę E27 na zintegrowany LED.",
+sub:"Refit to zintegrowany moduł LED dla rynku profesjonalnego. Zastępuje oprawkę E27 w istniejącym lub nowym oświetleniu. Podłączasz go do systemów sterowania, takich jak Casambi i DALI. Jest dostępny z różnymi zasilaczami.",
+cta:"Skonfiguruj swój Refit",quoteLink:"Duży projekt? Zapytaj o ofertę",
+cap:"Frama",capShort:"Ilustracja",vSide:"Widok z boku",vUnder:"Od dołu",lOff:"Wyłączone",lOn:"Włączone",vAria:"Widok",brH:"Te marki już pracują z Refit.",
+f1a:"Dostępny od ręki z magazynu w Holandii.",f1b:"",
+f2a:"Tylko dla marek oświetleniowych i profesjonalistów z branży oświetleniowej.",f2b:"",
+f3a:"Dostawa od 10 sztuk.",f3b:"",f4a:"Kolor i długość kabla, temperaturę barwową, moc i zasilacz wybierasz samodzielnie.",
+whyH:"Dlaczego Refit.",
+w1h:"Zrównoważony",w1p:"Wymień dotychczasową oprawkę E27 na zintegrowany moduł LED Refit. Dalej używasz swojego abażuru, teraz z w pełni zintegrowanym LED. Albo zaoferuj Refit jako dodatkową opcję w swojej kolekcji opraw, do większych projektów, które wymagają zintegrowanego LED.",w1s:"",
+w2h:"Gotowy na każdy system sterowania",w2p:"Z odpowiednim zasilaczem Refit współpracuje z automatyką domową i z systemami takimi jak Casambi i DALI.",w2s:X("Zestawienie zasilaczy i systemów pojawi się wkrótce."),
+cfgH:"Skonfiguruj swój Refit.",cfgL:"",
+gColor:"Kolor kabla",gCable:"Długość kabla",gBulb:"Szklana kula",gK:"Barwa światła",gLm:"Moc",gDrv:"Zasilacz",
+white:"Biały",black:"Czarny",none:"Bez",withB:"Z",bulbS:X("Ø 95 mm"),lmS1:"1,5 W",lmS2:"3 W",lmS3:"5 W",
+cReq:"Na zapytanie",d0:"Standard",d1:"Casambi",d1s:X("przykład"),d3:"DALI",d2:"Inne",d2s:"na zapytanie",oColor:"Inny kolor",oCable:"Inna długość",oBulb:"Inna kula",oK:"Inna barwa światła",oLm:"Inna moc",oDrv:"Inny zasilacz",
+lArt:"Numer artykułu",lCert:"Certyfikat",lStock:"Dostawa",lStockV:"Z magazynu",lUnit:"Za sztukę, netto",exTag:"cena przykładowa",lQty:"Ilość (minimum 10)",lTotal:"Razem netto, bez wysyłki",lTotalS:"Razem netto",
+ship:"Koszty wysyłki są doliczane osobno.",
+howH:"Jak zamawiać",
+how1:"Wpisz numer rejestrowy firmy lub numer VAT spoza Holandii.",
+how2:"Wybierz adres dostawy. Koszty wysyłki są podane.",
+how3:"Zapłać online lub fakturą na zapytanie.",
+how4:"Ledlabel wysyła z magazynu.",
+howN:"Wpisz swoje dane i wyślij zamówienie. Potwierdzimy je e-mailem, z ostateczną ceną i kosztami wysyłki. Na razie nic nie jest płatne.",fCo:"Nazwa firmy",fReg:"Numer rejestrowy firmy lub numer VAT spoza Holandii",fName:"Osoba kontaktowa",fMail:"Adres e-mail",fTel:"Telefon (opcjonalnie)",fAddr:"Adres dostawy",fNote:"Uwagi (opcjonalnie)",fSend:"Wyślij zamówienie",fSending:"Chwileczkę…",fOk:"Dziękujemy. Twoje zamówienie dotarło do nas. Potwierdzimy je e-mailem.",fErr:"Nie udało się wysłać. Spróbuj za chwilę ponownie lub napisz do nas.",fMiss:"Wypełnij wszystkie wymagane pola.",fOff:"Formularz zamówienia nie jest jeszcze połączony.",howOld:"To jest projekt. Nic nie jest zamawiane ani płatne.",
+teH:"Dane techniczne.",teL:"Z dokumentami do pobrania.",
+spec:[["Przyłącze","E27"],["Wykończenie","Srebrne"],["Kolor kabla","Biały lub czarny"],["Długość kabla","2 m lub 5 m, inne długości na zapytanie"],["Certyfikat","CE"],["Szklana kula","Opcjonalnie, "+X("Ø 95 mm")],["Barwa światła",X("2700 K, 3000 K lub 4000 K")],["Moc","Trzy poziomy, "+X("wartości wkrótce")],["Zasilacze",X("Wkrótce")],["Żywotność",X("Wkrótce")],["Gwarancja",X("Wkrótce")]],
+dl:["Karta produktu","Rysunek wymiarowy","Instrukcja montażu",["Pliki Dialux","Na zapytanie"]],soon:"wkrótce",
+qCfgH:"Twój wybór",qWish:"Twoje życzenie",qNone:"nie wypełniono",qOther:"Inne (na zapytanie)",qH:"Duży projekt?",qL:"Dla hotelu, biura lub serii przygotowujemy ofertę, z zasilaczem dopasowanym do Twojego systemu sterowania.",qMsg:"",qProj:"Opisz krótko projekt (ilość, sterowanie, np. Casambi lub DALI, na kiedy)",qSend:"Zapytaj o ofertę",qOk:"Dziękujemy. Twoje zapytanie dotarło do nas. Skontaktujemy się z Tobą.",
+faqH:"Najczęstsze pytania.",
+faq:[["Czy mogę zamówić jako osoba prywatna?","Tak, przez swojego specjalistę od oświetlenia. On zamawia u nas."],["Co jest potrzebne do zamówienia?","Numer rejestrowy firmy lub numer VAT spoza Holandii."],["Jak szybko dostarczacie?","Z magazynu. Czas dostawy jest podany przy każdej wersji."],["Ile kosztuje wysyłka?","Jest doliczana do ceny. "+X("Stawki dla poszczególnych krajów podamy wkrótce.")],["Czy mogę zapłacić fakturą?","Tak, na zapytanie. "+X("Warunki podamy wkrótce.")],["Kto dostarcza?","Ledlabel."]],
+own:"Refit jest częścią Ledlabel.",
+fo1:"Zamawianie",fo1l:["Konfiguracja","Zapytaj o ofertę","Dostawa i koszty wysyłki"],
+fo2:"Produkt",fo2l:["Dane techniczne","Pliki do pobrania","Zasilacze i sterowanie"],
+fo3:"Ledlabel",fo3l:["LedLabel B.V.","De Beverspijken 8-12","5221 ED 's-Hertogenbosch","+31 (0)73 5036215","KVK 66124301 · VAT NL856404809B01","<a href=\"https://www.ledlabel.nl/contact/\">Kontakt</a>"],
+skAlt:"Szkic: zwykła oprawka E27 z żarówką zostaje wymieniona na zintegrowany moduł LED Refit, ze szklaną kulą lub bez. Abażur może zostać.",langAria:"Język"
+}
+};
+/* All texts of all languages are in T. After a text change run: node check.js (lists missing keys), then node build.js */
 
 /* state */
-const S={view:"side",light:"off",lang:document.documentElement.lang==="en"?"en":"nl",color:"B",cable:"2",bulb:"N",k:"27",lm:"1",drv:"0",qty:10,how:false};
+const LANGS=["nl","en","de","fr","it","es","pl"],LOC={nl:"nl-NL",en:"en-GB",de:"de-DE",fr:"fr-FR",it:"it-IT",es:"es-ES",pl:"pl-PL"},NAMES={nl:"NL",en:"EN",de:"DE",fr:"FR",it:"IT",es:"ES",pl:"PL"};
+const S={view:"side",light:"off",lang:LANGS.includes(document.documentElement.lang)?document.documentElement.lang:"nl",color:"B",cable:"2",bulb:"N",k:"27",lm:"1",drv:"0",qty:10,how:false};
 const GROUPS=[
  ["color","gColor",[["W","white"],["B","black"],["A","oColor","d2s"]]],
  ["cable","gCable",[["2","2 m"],["5","5 m"],["X","oCable","d2s"]]],
@@ -561,14 +753,15 @@ function drawView(){
   setPic(`<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><defs>${d}</defs>${g}</svg>`,sig);
 }
 
-const t=k=>T[S.lang][k];
-const eur=n=>"€ "+n.toLocaleString(S.lang==="nl"?"nl-NL":"en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
+const t=k=>{const v=T[S.lang][k];return v!==undefined?v:(T.en[k]!==undefined?T.en[k]:T.nl[k])};
+const tn=k=>T.nl[k],tUser=k=>t(k);/* mails to us are always in Dutch */
+const eur=n=>"€ "+n.toLocaleString(LOC[S.lang],{minimumFractionDigits:2,maximumFractionDigits:2});
 function label(k){const p=k.split(" ");return T[S.lang][p[0]]?t(p[0])+(p[1]?" "+p[1]:""):k}
 
 const OTHER={color:"A",cable:"X",bulb:"A",k:"A",lm:"A",drv:"2"};
 const isOther=k=>S[k]===OTHER[k];
-function cfgVal(k){
-  const v=S[k];
+function cfgVal(k,f){
+  const v=S[k],t=f||(x=>tUser(x));
   if(k==="color")return t(v==="W"?"white":"black");
   if(k==="cable")return v+" m";
   if(k==="bulb")return v==="G"?t("withB")+", "+t("bulbS").replace(/<[^>]*>/g,""):t("none");
@@ -587,7 +780,9 @@ document.getElementById("qcfg").addEventListener("input",e=>{if(e.target.name&&e
 function render(){
   document.documentElement.lang=S.lang;
   document.querySelectorAll("[data-t]").forEach(e=>{e.innerHTML=t(e.dataset.t)});
-  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===S.lang));
+  document.querySelectorAll("#langList a").forEach(a=>a.classList.toggle("on",a.dataset.l===S.lang));
+  document.getElementById("langCur").textContent=NAMES[S.lang];document.getElementById("langBtn").setAttribute("aria-label",t("langAria"));
+  const sk=document.getElementById("sk");sk.querySelector("source").srcset="img/schets-staand-"+S.lang+".webp";const ski=sk.querySelector("img");ski.src="img/schets-liggend-"+S.lang+".webp";ski.alt=t("skAlt");
   document.getElementById("rows").innerHTML=GROUPS.map(([key,title,opts])=>
     `<div class="row"><h3>${t(title)}</h3><div class="seg" role="group" aria-label="${t(title)}">`+
     opts.map(([v,l,sub])=>`<button type="button" data-g="${key}" data-v="${v}" aria-pressed="${S[key]===v}">${label(l)}${sub?`<small>${t(sub)}</small>`:""}</button>`).join("")+
@@ -595,7 +790,8 @@ function render(){
   const unit=PRICE.base+(PRICE.cable[S.cable]||0)+(PRICE.bulb[S.bulb]||0)+(PRICE.drv[S.drv]||0);
   const req=S.cable==="X"||S.color==="A"||S.bulb==="A"||S.k==="A"||S.lm==="A"||S.drv==="2";
   S.last=S.last||{};["color","bulb","k","lm"].forEach(k=>{if(S[k]!=="A")S.last[k]=S[k]});
-  document.getElementById("art").textContent=req?t("cReq"):`ILP-${S.color}${S.cable}${S.bulb}-L${S.lm}-${S.k}`+(S.drv==="1"?" + Casambi":S.drv==="3"?" + DALI":"");
+  const artCode=`ILP-${S.color}${S.cable}${S.bulb}-L${S.lm}-${S.k}`+(S.drv==="1"?" + Casambi":S.drv==="3"?" + DALI":"");S.artNl=req?tn("cReq"):artCode;
+  document.getElementById("art").textContent=req?t("cReq"):artCode;
   document.getElementById("unit").innerHTML=req?t("cReq"):X(eur(unit));
   document.getElementById("total").innerHTML=req?t("cReq"):X(eur(unit*S.qty));
   document.getElementById("buy").style.display=req?"none":"";
@@ -603,7 +799,8 @@ function render(){
   document.getElementById("barBuy").style.display=req?"none":"";
   document.getElementById("barQuote").style.display=req?"":"none";
   if(req)S.how=false;
-  document.getElementById("viewName").textContent=[t("gColor")+" "+(S.color==="A"?t("d2").toLowerCase():t(S.color==="W"?"white":"black").toLowerCase()),(S.cable==="X"?t("gCable")+" "+t("d2").toLowerCase():S.cable+" m"),S.bulb==="G"?t("gBulb").toLowerCase():(S.bulb==="A"?t("gBulb")+" "+t("d2").toLowerCase():null),S.k==="A"?t("gK")+" "+t("d2").toLowerCase():S.k+"00 K",S.lm==="A"?t("gLm")+" "+t("d2").toLowerCase():null].filter(Boolean).join(" · ");
+  const lc=x=>S.lang==="de"?x:x.toLowerCase();
+  document.getElementById("viewName").textContent=[S.color==="A"?t("oColor"):t("gColor")+" "+t(S.color==="W"?"white":"black").toLowerCase(),S.cable==="X"?t("oCable"):S.cable+" m",S.bulb==="G"?lc(t("gBulb")):(S.bulb==="A"?t("oBulb"):null),S.k==="A"?t("oK"):S.k+"00 K",S.lm==="A"?t("oLm"):null].filter(Boolean).join(" · ");
   document.getElementById("spec").innerHTML=t("spec").map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join("");
   document.getElementById("dl").innerHTML=t("dl").map(d=>Array.isArray(d)?`<li><span>${d[0]}</span><span>${d[1]}</span></li>`:`<li><span>${d}</span><span>${X(t("soon"))}</span></li>`).join("");
   const open=[...document.querySelectorAll("#faq details")].map(d=>d.open);
@@ -624,7 +821,7 @@ function orderData(f){
   const v=n=>f.elements[n].value.trim();
   return {access_key:ORDER_KEY,subject:"Refit bestelling: "+art+" x "+S.qty+" ("+v("company")+")",from_name:"Refit site",botcheck:f.elements.botcheck.checked||f.elements.botcheck.value?"1":"",
     Bedrijf:v("company"),"KVK / btw nummer":v("registration"),Contactpersoon:v("name"),email:v("email"),Telefoon:v("phone"),Afleveradres:v("address"),Opmerking:v("note"),
-    Artikelnummer:art,Kleur:t(S.color==="W"?"white":"black"),Kabel:S.cable+" m",Bolletje:S.bulb==="G"?"met glazen bolletje":"zonder bolletje",Lichtkleur:S.k+"00 K",Lichtsterkte:["1,5 W","3 W","5 W"][+S.lm-1],Driver:t(["d0","d1","d2","d3"][+S.drv]),
+    Artikelnummer:art,Kleur:tn(S.color==="W"?"white":"black"),Kabel:S.cable+" m",Bolletje:S.bulb==="G"?"met glazen bolletje":"zonder bolletje",Lichtkleur:S.k+"00 K",Lichtsterkte:["1,5 W","3 W","5 W"][+S.lm-1],Driver:tn(["d0","d1","d2","d3"][+S.drv]).replace(/<[^>]*>/g,""),
     Aantal:S.qty,"Prijs per stuk (ex btw, voorlopig)":eur(unit),"Totaal (ex btw, voorlopig)":eur(unit*S.qty),Taal:S.lang};
 }
 document.getElementById("of").addEventListener("submit",async e=>{
@@ -647,9 +844,9 @@ document.getElementById("qf").addEventListener("submit",async e=>{
   if(f.elements.botcheck.value)return;
   if(!f.checkValidity()){show("fMiss");f.reportValidity&&f.reportValidity();return}
   const v=n=>f.elements[n].value.trim();
-  const qv=k=>isOther(k)?"Anders: "+((f.elements["cfg_"+k]&&f.elements["cfg_"+k].value.trim())||t("qNone")):cfgVal(k);
+  const qv=k=>isOther(k)?"Anders: "+((f.elements["cfg_"+k]&&f.elements["cfg_"+k].value.trim())||tn("qNone")):cfgVal(k,tn);
   const d={access_key:ORDER_KEY,subject:"Refit OFFERTEAANVRAAG: "+v("company"),from_name:"Refit site",botcheck:"",Bedrijf:v("company"),Contactpersoon:v("name"),email:v("email"),Telefoon:v("phone"),Project:v("project"),
-    "Huidige keuze in configurator":document.getElementById("art").textContent+" x "+S.qty,
+    "Huidige keuze in configurator":S.artNl+" x "+S.qty,
     Kabelkleur:qv("color"),Kabellengte:qv("cable"),"Glazen bol":qv("bulb"),Lichtkleur:qv("k"),Lichtsterkte:qv("lm"),Driver:qv("drv"),
     Aantal:S.qty,Taal:S.lang};
   btn.disabled=true;show("fSending");
@@ -662,10 +859,21 @@ document.getElementById("qf").addEventListener("submit",async e=>{
 });
 document.addEventListener("click",e=>{if(e.target.closest('a[href="#offerte"]'))document.getElementById("qf").style.display=""});
 function setQty(n){S.qty=Math.max(10,Math.round(Number(n)||10));render()}
+/* language menu: the links are real pages (index.html, en.html, de.html ...); in the page itself we switch without reloading */
+(function(){
+  const box=document.getElementById("lang"),btn=document.getElementById("langBtn");
+  const shut=()=>{box.classList.remove("open");btn.setAttribute("aria-expanded","false")};
+  btn.addEventListener("click",e=>{e.stopPropagation();const o=box.classList.toggle("open");btn.setAttribute("aria-expanded",String(o))});
+  document.addEventListener("click",e=>{if(!box.contains(e.target))shut()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+  document.getElementById("langList").addEventListener("click",e=>{
+    const a=e.target.closest("a");if(!a)return;e.preventDefault();shut();
+    S.lang=a.dataset.l;render();try{history.replaceState(null,"",a.getAttribute("href"))}catch(x){}
+  });
+})();
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.g){S[b.dataset.g]=b.dataset.v;render();document.querySelector(`[data-g="${b.dataset.g}"][data-v="${b.dataset.v}"]`)?.focus()}
-  else if(b.dataset.l){S.lang=b.dataset.l;render()}
   else if(b.id==="minus")setQty(S.qty-1);
   else if(b.id==="plus")setQty(S.qty+1);
   else if(b.id==="buy"){S.how=true;render();document.getElementById("how").scrollIntoView({block:"nearest"})}
