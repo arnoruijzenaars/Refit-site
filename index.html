@@ -182,6 +182,7 @@ th{color:var(--mute);width:42%}
 .of input,.of textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid #bdbdbd;padding:10px 12px;min-height:46px;border-radius:0}
 .of textarea{min-height:84px;resize:vertical}
 .of input:focus,.of textarea:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.of .qs{grid-column:1/-1;font-size:14px;line-height:1.6}.of .qs b{display:block;font-weight:500;margin-bottom:4px}.of .qs span{color:var(--mute)}
 .of .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
 .of .go{grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .ofm{display:none;margin-top:16px;font-size:14px;border:1px dotted var(--ink);padding:10px 14px}
@@ -339,6 +340,7 @@ body.bar .proof{display:none}
   <div class="r"><button type="button" class="btn" id="qBtn" data-t="quote">Offerte aanvragen</button><div class="msg" id="qMsg" data-t="qMsg"></div></div>
   <form class="of" id="qf" style="grid-column:1/-1;display:none" novalidate="">
     <label class="hp" aria-hidden="true">x<input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label>
+    <div id="qcfg" style="display:contents"><div class="qs"><b>Jouw keuzes</b><span>Kabelkleur: Zwart · Kabellengte: 2 m · Glazen bol: Zonder · Lichtkleur: 2700 K · Lichtsterkte: Stand 1 (1,5 W) · Driver: Standaard · Aantal: 10</span></div></div>
     <label><span data-t="fCo">Bedrijfsnaam</span><input name="company" required="" autocomplete="organization"></label>
     <label><span data-t="fName">Contactpersoon</span><input name="name" required="" autocomplete="name"></label>
     <label><span data-t="fMail">E-mailadres</span><input name="email" type="email" required="" autocomplete="email"></label>
@@ -395,7 +397,7 @@ howN:"Vul je gegevens in en verstuur je bestelling. We bevestigen hem per mail, 
 teH:"Technische gegevens.",teL:"Met de documenten als download.",
 spec:[["Aansluiting","E27"],["Fitting","Zilverkleurig"],["Kabelkleur","Wit of zwart"],["Kabellengte","2 m of 5 m, andere lengte op aanvraag"],["Keurmerk","CE"],["Glazen bol","Optioneel, "+X("Ø 95 mm")],["Lichtkleur",X("2700 K, 3000 K of 4000 K")],["Lichtsterkte","Drie standen, "+X("waarden volgen")],["Drivers",X("Volgt")],["Levensduur",X("Volgt")],["Garantie",X("Volgt")]],
 dl:["Productblad","Maattekening","Montagehandleiding",["Dialux bestanden","Op aanvraag"]],soon:"volgt",
-qH:"Groot project?",qL:"Voor een hotel, kantoor of serie maken we een offerte, met de driver die bij je besturing past.",qMsg:"",qProj:"Vertel kort over het project (aantal, besturing zoals Casambi of DALI, wanneer nodig)",qSend:"Offerte aanvragen",qOk:"Dank je wel. Je aanvraag is binnen. We nemen contact met je op.",
+qCfgH:"Jouw keuzes",qWish:"jouw wens",qNone:"niet ingevuld",qOther:"Anders (op aanvraag)",qH:"Groot project?",qL:"Voor een hotel, kantoor of serie maken we een offerte, met de driver die bij je besturing past.",qMsg:"",qProj:"Vertel kort over het project (aantal, besturing zoals Casambi of DALI, wanneer nodig)",qSend:"Offerte aanvragen",qOk:"Dank je wel. Je aanvraag is binnen. We nemen contact met je op.",
 faqH:"Veelgestelde vragen.",
 faq:[["Kan ik als particulier bestellen?","Ja, via je verlichtingsspecialist. Die bestelt bij ons."],["Wat heb ik nodig om te bestellen?","Een KVK nummer, of een btw nummer buiten Nederland."],["Hoe snel leveren jullie?","Uit voorraad. De levertijd staat bij elke uitvoering."],["Wat zijn de verzendkosten?","Die komen bovenop de prijs. "+X("De tarieven per land volgen.")],["Kan ik op factuur betalen?","Ja, na aanvraag. "+X("De voorwaarden volgen.")],["Wie levert?","Ledlabel."]],
 own:"Refit is onderdeel van Ledlabel.",
@@ -431,7 +433,7 @@ howN:"Fill in your details and send your order. We confirm it by mail, with the 
 teH:"Technical data.",teL:"With the documents as downloads.",
 spec:[["Connection","E27"],["Module finish","Silver"],["Cable colour","White or black"],["Cable length","2 m or 5 m, other lengths on request"],["Certification","CE"],["Glass globe","Optional, "+X("Ø 95 mm")],["Colour temperature",X("2700 K, 3000 K or 4000 K")],["Light output","Three levels, "+X("values to follow")],["Drivers",X("To follow")],["Lifetime",X("To follow")],["Warranty",X("To follow")]],
 dl:["Product sheet","Dimensional drawing","Installation guide",["Dialux files","On request"]],soon:"to follow",
-qH:"Big project?",qL:"For a hotel, office or series we make a quote, with the driver that fits your control system.",qMsg:"",qProj:"Tell us briefly about the project (quantity, control such as Casambi or DALI, when needed)",qSend:"Request a quote",qOk:"Thank you. Your request has been received. We will contact you.",
+qCfgH:"Your choices",qWish:"your wish",qNone:"not filled in",qOther:"Other (on request)",qH:"Big project?",qL:"For a hotel, office or series we make a quote, with the driver that fits your control system.",qMsg:"",qProj:"Tell us briefly about the project (quantity, control such as Casambi or DALI, when needed)",qSend:"Request a quote",qOk:"Thank you. Your request has been received. We will contact you.",
 faqH:"Frequently asked questions.",
 faq:[["Can I order as a private customer?","Yes, through your lighting specialist. They order from us."],["What do I need to order?","A company registration number, or a VAT number outside the Netherlands."],["How fast do you deliver?","From stock. Delivery time is shown with every version."],["What does shipping cost?","It comes on top of the price. "+X("Rates per country will follow.")],["Can I pay by invoice?","Yes, on request. "+X("Terms will follow.")],["Who delivers?","Ledlabel."]],
 own:"Refit is part of Ledlabel.",
@@ -540,6 +542,25 @@ const t=k=>T[S.lang][k];
 const eur=n=>"€ "+n.toLocaleString(S.lang==="nl"?"nl-NL":"en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
 function label(k){const p=k.split(" ");return T[S.lang][p[0]]?t(p[0])+(p[1]?" "+p[1]:""):k}
 
+const OTHER={color:"A",cable:"X",bulb:"A",k:"A",lm:"A",drv:"2"};
+const isOther=k=>S[k]===OTHER[k];
+function cfgVal(k){
+  const v=S[k];
+  if(k==="color")return t(v==="W"?"white":"black");
+  if(k==="cable")return v+" m";
+  if(k==="bulb")return v==="G"?t("withB")+", "+t("bulbS").replace(/<[^>]*>/g,""):t("none");
+  if(k==="k")return v+"00 K";
+  if(k==="lm")return t("lvl")+" "+v+" ("+["1,5 W","3 W","5 W"][+v-1]+")";
+  return t(["d0","d1","d2","d3"][+v]).replace(/<[^>]*>/g,"");
+}
+/* quote form: summary of the normal choices, and an own field for every choice that is set to "Other" */
+function renderQcfg(){
+  const box=document.getElementById("qcfg");S.qx=S.qx||{};
+  const std=GROUPS.filter(g=>!isOther(g[0])).map(g=>t(g[1])+": "+cfgVal(g[0])).join(" · ");
+  box.innerHTML=`<div class="qs"><b>${t("qCfgH")}</b><span>${std}${std?" · ":""}${t("lQty").replace(/\s*\(.*\)/,"")}: ${S.qty}</span></div>`+
+    GROUPS.filter(g=>isOther(g[0])).map(g=>`<label><span>${t(g[1])} (${t("qWish")})</span><input name="cfg_${g[0]}" value="${(S.qx[g[0]]||"").replace(/"/g,"&quot;")}"></label>`).join("");
+}
+document.getElementById("qcfg").addEventListener("input",e=>{if(e.target.name&&e.target.name.startsWith("cfg_")){S.qx=S.qx||{};S.qx[e.target.name.slice(4)]=e.target.value}});
 function render(){
   document.documentElement.lang=S.lang;
   document.querySelectorAll("[data-t]").forEach(e=>{e.innerHTML=t(e.dataset.t)});
@@ -570,6 +591,7 @@ function render(){
   const q=document.getElementById("qty");if(document.activeElement!==q)q.value=S.qty;
   document.querySelectorAll(".vtog button").forEach(b=>b.setAttribute("aria-pressed",String(S[b.dataset.g]===b.dataset.v)));
   document.querySelector(".vtog").setAttribute("aria-label",t("vAria"));
+  renderQcfg();
   drawView();
 }
 const ORDER_KEY="299874d1-0a6c-4acf-8dfa-7dcc83e157ef";/* Web3Forms access key (public by design; the mail address is not in this file) */
@@ -602,14 +624,10 @@ document.getElementById("qf").addEventListener("submit",async e=>{
   if(f.elements.botcheck.value)return;
   if(!f.checkValidity()){show("fMiss");f.reportValidity&&f.reportValidity();return}
   const v=n=>f.elements[n].value.trim();
+  const qv=k=>isOther(k)?"Anders: "+((f.elements["cfg_"+k]&&f.elements["cfg_"+k].value.trim())||t("qNone")):cfgVal(k);
   const d={access_key:ORDER_KEY,subject:"Refit OFFERTEAANVRAAG: "+v("company"),from_name:"Refit site",botcheck:"",Bedrijf:v("company"),Contactpersoon:v("name"),email:v("email"),Telefoon:v("phone"),Project:v("project"),
     "Huidige keuze in configurator":document.getElementById("art").textContent+" x "+S.qty,
-    Kabelkleur:S.color==="A"?"Anders (op aanvraag)":t(S.color==="W"?"white":"black"),
-    Kabellengte:S.cable==="X"?"Anders (op aanvraag)":S.cable+" m",
-    "Glazen bol":S.bulb==="A"?"Anders (op aanvraag)":(S.bulb==="G"?"met glazen bol (Ø 95 mm)":"zonder glazen bol"),
-    Lichtkleur:S.k==="A"?"Anders (op aanvraag)":S.k+"00 K",
-    Lichtsterkte:S.lm==="A"?"Anders (op aanvraag)":["1,5 W","3 W","5 W"][+S.lm-1],
-    Driver:S.drv==="2"?"Anders (op aanvraag)":t(["d0","d1","d2","d3"][+S.drv]).replace(/<[^>]*>/g,""),
+    Kabelkleur:qv("color"),Kabellengte:qv("cable"),"Glazen bol":qv("bulb"),Lichtkleur:qv("k"),Lichtsterkte:qv("lm"),Driver:qv("drv"),
     Aantal:S.qty,Taal:S.lang};
   btn.disabled=true;show("fSending");
   try{
