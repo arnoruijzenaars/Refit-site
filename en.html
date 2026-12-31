@@ -114,7 +114,7 @@ h2{font-size:clamp(30px,4.4vw,60px);font-weight:500;letter-spacing:-.04em;line-h
 .cfg{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,80px);margin-top:clamp(36px,5vw,64px);align-items:start}
 .view{position:sticky;top:88px;border:1px solid var(--rule);height:min(640px,calc(100vh - 120px));display:flex;flex-direction:column}
 .view .pic{flex:1;min-height:0}
-.view .pic.dim{background:radial-gradient(120% 90% at 50% 0%,#241e18,#0f0d0b 70%)}
+.view .pic.dim{background:radial-gradient(120% 90% at 50% 0%,#55534f,#34332f 75%)}
 .vtog{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:1px solid var(--rule)}
 .vtog button{font:inherit;font-size:13px;min-height:34px;padding:4px 12px;background:var(--paper);color:var(--ink);border:1px solid #bdbdbd;cursor:pointer;line-height:1.2}
 .vtog .lt1{margin-left:10px}
@@ -472,9 +472,9 @@ function drawView(){
   const ms=` style="mix-blend-mode:screen"`;
   if(b==="bol"){
     d+=fl("dm",dim(.45))+fl("wm",".5 .12 0 0 0  .08 .42 0 0 0  0 .04 .28 0 0  0 0 0 1 0");
-    d+=rg("halo",X,Y,R*3.2,[[0,wc,.42],[.36,wc,.2],[.62,wc,.07],[1,wc,0]]);
-    d+=rg("gg",X,Y-R*.25,R*1.02,[[0,"#fff7e4",1],[.54,"#ffecc8",1],[.88,"#ffd8a0",1],[1,"#f4be78",1]]);
-    d+=rg("nk",X,NT+R*.12,R*.5,[[0,"#fff0cd",.9],[1,"#fff0cd",0]],.6);
+    d+=rg("halo",X,Y,R*3.8,[[0,"#ffd9a6",.5],[.3,"#ffd9a6",.3],[.55,"#ffd9a6",.13],[1,"#ffd9a6",0]]);
+    d+=rg("gg",X,Y-R*.25,R*1.02,[[0,"#fffbf2",1],[.54,"#fff3e2",1],[.88,"#ffe6c6",1],[1,"#f6d6aa",1]]);
+    d+=rg("nk",X,NT+R*.12,R*.5,[[0,"#fff6e6",.8],[1,"#fff6e6",0]],.6);
     d+=`<mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="560">${sil}</mask><clipPath id="cl"><rect x="0" y="${NT}" width="400" height="560"/></clipPath>`;
     g=`<rect x="-200" y="-100" width="800" height="760" fill="url(#halo)"${ms}/>`+cable("dm")+img+` filter="url(#wm)"/>`+`<g mask="url(#mk)"><g clip-path="url(#cl)"><rect x="0" y="0" width="400" height="560" fill="url(#gg)"/></g></g>`+`<rect x="0" y="0" width="400" height="560" fill="url(#nk)"${ms}/>`;
   } else if(S.view==="side"){
