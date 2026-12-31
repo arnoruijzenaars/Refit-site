@@ -174,6 +174,17 @@ th{color:var(--mute);width:42%}
 .quote{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:end;border-top:1px solid var(--rule-strong);padding-top:40px}
 .quote .r{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
 @media(max-width:820px){.quote{grid-template-columns:1fr}}
+.of{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:22px}
+.of label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
+.of label.f{grid-column:1/-1}
+.of input,.of textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid #bdbdbd;padding:10px 12px;min-height:46px;border-radius:0}
+.of textarea{min-height:84px;resize:vertical}
+.of input:focus,.of textarea:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.of .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.of .go{grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ofm{display:none;margin-top:16px;font-size:14px;border:1px dotted var(--ink);padding:10px 14px}
+.ofm.on{display:block}
+@media(max-width:600px){.of{grid-template-columns:1fr}}
 .msg{display:none;font-size:14px;border:1px dotted var(--ink);padding:10px 14px}
 .msg.on{display:block}
 details{border-bottom:1px solid var(--rule)}
@@ -286,16 +297,28 @@ body.bar .proof{display:none}
         <div class="line"><span data-t="lArt">Article number</span><span class="code" id="art">ILP-B2N-L1-27</span></div>
         <div class="line"><span data-t="lStock">Delivery</span><span data-t="lStockV">From stock</span></div>
         <div class="line"><span data-t="lCert">Certification</span><span>CE</span></div>
-        <div class="line"><span><span data-t="lUnit">Per piece, excl. VAT</span><span class="tag" data-t="exTag">example price</span></span><span class="num" id="unit"><span class="ex" title="voorbeeld / example">€ 48.00</span></span></div>
+        <div class="line"><span><span data-t="lUnit">Per piece, excl. VAT</span><span class="tag" data-t="exTag">example price</span></span><span class="num" id="unit"><span class="ex" title="voorbeeld / example">€ 0.00</span></span></div>
         <div class="line"><label for="qty" style="color:var(--mute)" data-t="lQty">Quantity (minimum 10)</label>
           <span class="step"><button type="button" id="minus" aria-label="−">−</button><input id="qty" type="number" inputmode="numeric" min="10" step="1" value="10"><button type="button" id="plus" aria-label="+">+</button></span></div>
-        <div class="total"><span data-t="lTotal">Total excl. VAT and shipping</span><b class="num" id="total"><span class="ex" title="voorbeeld / example">€ 480.00</span></b></div>
+        <div class="total"><span data-t="lTotal">Total excl. VAT and shipping</span><b class="num" id="total"><span class="ex" title="voorbeeld / example">€ 0.00</span></b></div>
         <p class="small" style="margin-top:0" data-t="ship">Shipping is charged separately.</p>
         <div class="acts"><button type="button" class="btn" id="buy" data-t="order">Order</button><a class="btn o" href="#offerte" data-t="quote">Request a quote</a></div>
         <div class="how" id="how">
           <h3 data-t="howH">How ordering works</h3>
           <ol><li data-t="how1">Enter your company registration number, or VAT number outside the Netherlands.</li><li data-t="how2">Choose the delivery address. Shipping cost is shown.</li><li data-t="how3">Pay online, or by invoice on request.</li><li data-t="how4">Ledlabel ships from stock.</li></ol>
-          <p class="small" data-t="howN">This is a design. Nothing is ordered and nothing is paid.</p>
+          <p class="small" data-t="howN">Fill in your details and send your order. We confirm it by mail, with the final price and shipping cost. Nothing is paid yet.</p>
+          <form class="of" id="of" novalidate="">
+            <label class="hp" aria-hidden="true">x<input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label>
+            <label><span data-t="fCo">Company name</span><input name="company" required="" autocomplete="organization"></label>
+            <label><span data-t="fReg">Company registration number, or VAT number outside the Netherlands</span><input name="registration" required=""></label>
+            <label><span data-t="fName">Contact person</span><input name="name" required="" autocomplete="name"></label>
+            <label><span data-t="fMail">E-mail address</span><input name="email" type="email" required="" autocomplete="email"></label>
+            <label><span data-t="fTel">Phone (optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+            <label class="f"><span data-t="fAddr">Delivery address</span><textarea name="address" required="" autocomplete="street-address"></textarea></label>
+            <label class="f"><span data-t="fNote">Note (optional)</span><textarea name="note"></textarea></label>
+            <div class="go"><button type="submit" class="btn" id="ofSend" data-t="fSend">Send order</button></div>
+          </form>
+          <div class="ofm" id="ofm" role="status"></div>
         </div>
       </div>
     </div>
@@ -328,7 +351,7 @@ body.bar .proof{display:none}
     <div><h4 data-t="fo3">Ledlabel</h4><ul id="fo3l"><li>LedLabel B.V.</li><li>De Beverspijken 8-12</li><li>5221 ED 's-Hertogenbosch</li><li>+31 (0)73 5036215</li><li>CoC 66124301 · VAT NL856404809B01</li><li><a href="https://www.ledlabel.nl/contact/">Contact</a></li></ul></div>
   </div>
 </div></footer>
-<div class="buybar" id="buybar"><div><span data-t="lTotalS">Total excl. VAT</span><b class="num" id="barTotal"><span class="ex" title="voorbeeld / example">€ 480.00</span></b></div><button type="button" class="btn" id="barBuy" data-t="order">Order</button><a class="btn" id="barQuote" href="#offerte" data-t="quote" style="display: none;">Request a quote</a></div>
+<div class="buybar" id="buybar"><div><span data-t="lTotalS">Total excl. VAT</span><b class="num" id="barTotal"><span class="ex" title="voorbeeld / example">€ 0.00</span></b></div><button type="button" class="btn" id="barBuy" data-t="order">Order</button><a class="btn" id="barQuote" href="#offerte" data-t="quote" style="display: none;">Request a quote</a></div>
 <div class="proof" data-t="proof">Design proposal 2. Not a shop. Anything with a dotted line is an example or not yet known.</div>
 
 <script>
@@ -357,7 +380,7 @@ how1:"KVK nummer invullen, of btw nummer buiten Nederland.",
 how2:"Afleveradres kiezen. De verzendkosten staan erbij.",
 how3:"Online betalen, of op factuur na aanvraag.",
 how4:"Ledlabel verstuurt uit voorraad.",
-howN:"Dit is een ontwerp. Er wordt niets besteld en niets betaald.",
+howN:"Vul je gegevens in en verstuur je bestelling. We bevestigen hem per mail, met de definitieve prijs en verzendkosten. Er wordt nu nog niets betaald.",fCo:"Bedrijfsnaam",fReg:"KVK nummer, of btw nummer buiten Nederland",fName:"Contactpersoon",fMail:"E-mailadres",fTel:"Telefoon (niet verplicht)",fAddr:"Afleveradres",fNote:"Opmerking (niet verplicht)",fSend:"Bestelling versturen",fSending:"Even geduld…",fOk:"Dank je wel. Je bestelling is binnen. We bevestigen hem per mail.",fErr:"Versturen is niet gelukt. Probeer het zo nog eens, of mail ons.",fMiss:"Vul alle verplichte velden in.",fOff:"Het bestelformulier is nog niet gekoppeld.",howOld:"Dit is een ontwerp. Er wordt niets besteld en niets betaald.",
 teH:"Technische gegevens.",teL:"Met de documenten als download.",
 spec:[["Aansluiting","E27"],["Fitting","Zilverkleurig"],["Kabelkleur","Wit of zwart"],["Kabellengte","2 m of 5 m, andere lengte op aanvraag"],["Keurmerk","CE"],["Glazen bol","Optioneel, "+X("Ø 95 mm")],["Lichtkleur",X("2700 K, 3000 K of 4000 K")],["Lichtsterkte","Drie standen, "+X("waarden volgen")],["Drivers",X("Volgt")],["Levensduur",X("Volgt")],["Garantie",X("Volgt")]],
 dl:["Productblad","Maattekening","Montagehandleiding",["Dialux bestanden","Op aanvraag"]],soon:"volgt",
@@ -393,7 +416,7 @@ how1:"Enter your company registration number, or VAT number outside the Netherla
 how2:"Choose the delivery address. Shipping cost is shown.",
 how3:"Pay online, or by invoice on request.",
 how4:"Ledlabel ships from stock.",
-howN:"This is a design. Nothing is ordered and nothing is paid.",
+howN:"Fill in your details and send your order. We confirm it by mail, with the final price and shipping cost. Nothing is paid yet.",fCo:"Company name",fReg:"Company registration number, or VAT number outside the Netherlands",fName:"Contact person",fMail:"E-mail address",fTel:"Phone (optional)",fAddr:"Delivery address",fNote:"Note (optional)",fSend:"Send order",fSending:"One moment…",fOk:"Thank you. Your order has been received. We confirm it by mail.",fErr:"Sending failed. Please try again in a moment, or mail us.",fMiss:"Please fill in all required fields.",fOff:"The order form is not connected yet.",howOld:"This is a design. Nothing is ordered and nothing is paid.",
 teH:"Technical data.",teL:"With the documents as downloads.",
 spec:[["Connection","E27"],["Module finish","Silver"],["Cable colour","White or black"],["Cable length","2 m or 5 m, other lengths on request"],["Certification","CE"],["Glass globe","Optional, "+X("Ø 95 mm")],["Colour temperature",X("2700 K, 3000 K or 4000 K")],["Light output","Three levels, "+X("values to follow")],["Drivers",X("To follow")],["Lifetime",X("To follow")],["Warranty",X("To follow")]],
 dl:["Product sheet","Dimensional drawing","Installation guide",["Dialux files","On request"]],soon:"to follow",
@@ -418,7 +441,7 @@ const GROUPS=[
  ["drv","gDrv",[["0","d0"],["1","d1","d1s"],["2","d2","d2s"]]]
 ];
 /* example prices only */
-const PRICE={base:48,cable:{2:0,5:4,X:0},bulb:{N:0,G:9},drv:{0:0,1:28,2:0}};
+const PRICE={base:0,cable:{2:0,5:0,X:0},bulb:{N:0,G:0},drv:{0:0,1:0,2:0}};/* all 0 until prices are known (Arno, 31-12) */
 
 /* lamp drawing, geometry follows the placeholder sketches */
 let uid=0;
@@ -525,11 +548,36 @@ function render(){
   document.getElementById("faq").innerHTML=t("faq").map((f,i)=>`<details${open[i]?" open":""}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
   ["fo1l","fo2l","fo3l"].forEach(k=>{document.getElementById(k).innerHTML=t(k).map(x=>`<li>${x}</li>`).join("")});
   document.getElementById("how").classList.toggle("on",S.how);
+  if(!ORDER_KEY){document.getElementById("of").style.display="none";document.querySelector('.how [data-t="howN"]').textContent=t("howOld")}else if(!document.getElementById("ofm").classList.contains("on")||document.getElementById("of").elements.company)document.getElementById("of").style.display=""
   const q=document.getElementById("qty");if(document.activeElement!==q)q.value=S.qty;
   document.querySelectorAll(".vtog button").forEach(b=>b.setAttribute("aria-pressed",String(S[b.dataset.g]===b.dataset.v)));
   document.querySelector(".vtog").setAttribute("aria-label",t("vAria"));
   drawView();
 }
+const ORDER_KEY="299874d1-0a6c-4acf-8dfa-7dcc83e157ef";/* Web3Forms access key (public by design; the mail address is not in this file) */
+function orderData(f){
+  const unit=PRICE.base+PRICE.cable[S.cable]+PRICE.bulb[S.bulb]+PRICE.drv[S.drv];
+  const art=document.getElementById("art").textContent;
+  const v=n=>f.elements[n].value.trim();
+  return {access_key:ORDER_KEY,subject:"Refit bestelling: "+art+" x "+S.qty+" ("+v("company")+")",from_name:"Refit site",botcheck:f.elements.botcheck.checked||f.elements.botcheck.value?"1":"",
+    Bedrijf:v("company"),"KVK / btw nummer":v("registration"),Contactpersoon:v("name"),email:v("email"),Telefoon:v("phone"),Afleveradres:v("address"),Opmerking:v("note"),
+    Artikelnummer:art,Kleur:t(S.color==="W"?"white":"black"),Kabel:S.cable+" m",Bolletje:S.bulb==="G"?"met glazen bolletje":"zonder bolletje",Lichtkleur:S.k+"00 K",Lichtniveau:S.lm,Driver:t(["d0","d1","d2"][+S.drv]),
+    Aantal:S.qty,"Prijs per stuk (ex btw, voorlopig)":eur(unit),"Totaal (ex btw, voorlopig)":eur(unit*S.qty),Taal:S.lang};
+}
+document.getElementById("of").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,m=document.getElementById("ofm"),btn=document.getElementById("ofSend");
+  const show=k=>{m.textContent=t(k);m.classList.add("on")};
+  if(f.elements.botcheck.value)return;
+  if(!f.checkValidity()){show("fMiss");f.reportValidity&&f.reportValidity();return}
+  if(!ORDER_KEY){show("fOff");return}
+  btn.disabled=true;show("fSending");
+  try{
+    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(orderData(f))});
+    const j=await r.json();
+    if(j.success){show("fOk");f.reset();f.style.display="none"}else show("fErr");
+  }catch(err){show("fErr")}
+  btn.disabled=false;
+});
 function setQty(n){S.qty=Math.max(10,Math.round(Number(n)||10));render()}
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
