@@ -195,6 +195,8 @@ th{color:var(--mute);width:42%}
 #contact{scroll-margin-top:72px}
 .quote{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:end;border-top:1px solid var(--rule-strong);padding-top:40px}
 .quote .r{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.quote.open .r{display:none}
+.qs .qe{font-weight:400;font-size:13px;margin-left:12px;color:var(--mute);text-underline-offset:3px;white-space:nowrap}
 @media(max-width:820px){.quote{grid-template-columns:1fr}}
 .of{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:22px}
 .of label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
@@ -370,7 +372,7 @@ body.bar .proof{display:none}
   <div class="r"><button type="button" class="btn" id="qBtn" data-t="quote">Richiedi un preventivo</button><div class="msg" id="qMsg" data-t="qMsg"></div></div>
   <form class="of" id="qf" style="grid-column:1/-1;display:none" novalidate="">
     <label class="hp" aria-hidden="true">x<input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label>
-    <div id="qcfg" style="display:contents"><div class="qs"><b>Le tue scelte</b><span>Globo in vetro: Senza · Colore del cavo: Nero · Lunghezza del cavo: 2 m · Colore della luce: 2700 K · Potenza: 1,5 W · Driver: Standard · Quantità: 10</span></div></div>
+    <div id="qcfg" style="display:contents"><div class="qs"><b>Le tue scelte <a class="qe" href="#samenstellen">Modifica le scelte</a></b><span>Globo in vetro: Senza · Colore del cavo: Nero · Lunghezza del cavo: 2 m · Colore della luce: 2700 K · Potenza: 1,5 W · Driver: Standard · Quantità: 10</span></div></div>
     <label><span data-t="fCo">Nome dell'azienda</span><input name="company" required="" autocomplete="organization"></label>
     <label><span data-t="fName">Persona di contatto</span><input name="name" required="" autocomplete="name"></label>
     <label><span data-t="fMail">Indirizzo e-mail</span><input name="email" type="email" required="" autocomplete="email"></label>
@@ -444,7 +446,7 @@ howN:"Vul je gegevens in en verstuur je bestelling. We bevestigen hem per mail, 
 teH:"Technische gegevens.",teL:"Met de documenten als download.",
 spec:[["Aansluiting","E27"],["Fitting","Zilverkleurig"],["Kabelkleur","Wit of zwart"],["Kabellengte","2 m of 5 m, andere lengte op aanvraag"],["Keurmerk","CE"],["Glazen bol","Optioneel, "+X("Ø 95 mm")],["Lichtkleur",X("2700 K, 3000 K of 4000 K")],["Lichtsterkte","Drie standen, "+X("waarden volgen")],["Drivers",X("Volgt")],["Levensduur",X("Volgt")],["Garantie",X("Volgt")]],
 dl:["Productblad","Maattekening","Montagehandleiding",["Dialux bestanden","Op aanvraag"]],soon:"volgt",
-qCfgH:"Jouw keuzes",qWish:"jouw wens",qNone:"niet ingevuld",qOther:"Anders (op aanvraag)",qH:"Groot project?",qL:"Voor een hotel, kantoor of serie maken we een offerte, met de driver die bij je besturing past.",qMsg:"",qProj:"Vertel kort over het project (aantal, besturing zoals Casambi of DALI, wanneer nodig)",qSend:"Offerte aanvragen",qOk:"Dank je wel. Je aanvraag is binnen. We nemen contact met je op.",
+qCfgH:"Jouw keuzes",qEdit:"Keuzes aanpassen",qWish:"jouw wens",qNone:"niet ingevuld",qOther:"Anders (op aanvraag)",qH:"Groot project?",qL:"Voor een hotel, kantoor of serie maken we een offerte, met de driver die bij je besturing past.",qMsg:"",qProj:"Vertel kort over het project (aantal, besturing zoals Casambi of DALI, wanneer nodig)",qSend:"Offerte aanvragen",qOk:"Dank je wel. Je aanvraag is binnen. We nemen contact met je op.",
 faqH:"Veelgestelde vragen.",
 faq:[["Kan ik als particulier bestellen?","Ja, via je verlichtingsspecialist. Die bestelt bij ons."],["Wat heb ik nodig om te bestellen?","Een KVK nummer, of een btw nummer buiten Nederland."],["Hoe snel leveren jullie?","Uit voorraad. De levertijd staat bij elke uitvoering."],["Wat zijn de verzendkosten?","Die komen bovenop de prijs. "+X("De tarieven per land volgen.")],["Kan ik op factuur betalen?","Ja, na aanvraag. "+X("De voorwaarden volgen.")],["Wie levert?","Ledlabel."]],
 made:"Ontworpen en ontwikkeld in Nederland.",own:"Refit is onderdeel van Ledlabel.",
@@ -481,7 +483,7 @@ howN:"Fill in your details and send your order. We confirm it by mail, with the 
 teH:"Technical data.",teL:"With the documents as downloads.",
 spec:[["Connection","E27"],["Module finish","Silver"],["Cable colour","White or black"],["Cable length","2 m or 5 m, other lengths on request"],["Certification","CE"],["Glass globe","Optional, "+X("Ø 95 mm")],["Colour temperature",X("2700 K, 3000 K or 4000 K")],["Light output","Three levels, "+X("values to follow")],["Drivers",X("To follow")],["Lifetime",X("To follow")],["Warranty",X("To follow")]],
 dl:["Product sheet","Dimensional drawing","Installation guide",["Dialux files","On request"]],soon:"to follow",
-qCfgH:"Your choices",qWish:"your wish",qNone:"not filled in",qOther:"Other (on request)",qH:"Big project?",qL:"For a hotel, office or series we make a quote, with the driver that fits your control system.",qMsg:"",qProj:"Tell us briefly about the project (quantity, control such as Casambi or DALI, when needed)",qSend:"Request a quote",qOk:"Thank you. Your request has been received. We will contact you.",
+qCfgH:"Your choices",qEdit:"Change choices",qWish:"your wish",qNone:"not filled in",qOther:"Other (on request)",qH:"Big project?",qL:"For a hotel, office or series we make a quote, with the driver that fits your control system.",qMsg:"",qProj:"Tell us briefly about the project (quantity, control such as Casambi or DALI, when needed)",qSend:"Request a quote",qOk:"Thank you. Your request has been received. We will contact you.",
 faqH:"Frequently asked questions.",
 faq:[["Can I order as a private customer?","Yes, through your lighting specialist. They order from us."],["What do I need to order?","A company registration number, or a VAT number outside the Netherlands."],["How fast do you deliver?","From stock. Delivery time is shown with every version."],["What does shipping cost?","It comes on top of the price. "+X("Rates per country will follow.")],["Can I pay by invoice?","Yes, on request. "+X("Terms will follow.")],["Who delivers?","Ledlabel."]],
 made:"Designed and developed in the Netherlands.",own:"Refit is part of Ledlabel.",
@@ -518,7 +520,7 @@ howN:"Gib deine Daten ein und sende deine Bestellung ab. Wir bestätigen sie per
 teH:"Technische Daten.",teL:"Mit den Dokumenten als Download.",
 spec:[["Anschluss","E27"],["Ausführung","Silberfarben"],["Kabelfarbe","Weiß oder schwarz"],["Kabellänge","2 m oder 5 m, andere Längen auf Anfrage"],["Zertifizierung","CE"],["Glaskugel","Optional, "+X("Ø 95 mm")],["Lichtfarbe",X("2700 K, 3000 K oder 4000 K")],["Leistung","Drei Stufen, "+X("Werte folgen")],["Treiber",X("Folgt")],["Lebensdauer",X("Folgt")],["Garantie",X("Folgt")]],
 dl:["Produktblatt","Maßzeichnung","Montageanleitung",["Dialux-Dateien","Auf Anfrage"]],soon:"folgt",
-qCfgH:"Deine Auswahl",qWish:"dein Wunsch",qNone:"nicht ausgefüllt",qOther:"Andere (auf Anfrage)",qH:"Großes Projekt?",qL:"Für ein Hotel, ein Büro oder eine Serie erstellen wir ein Angebot, mit dem Treiber, der zu deiner Steuerung passt.",qMsg:"",qProj:"Erzähle kurz vom Projekt (Menge, Steuerung wie Casambi oder DALI, bis wann benötigt)",qSend:"Angebot anfragen",qOk:"Danke. Deine Anfrage ist eingegangen. Wir nehmen Kontakt mit dir auf.",
+qCfgH:"Deine Auswahl",qEdit:"Auswahl ändern",qWish:"dein Wunsch",qNone:"nicht ausgefüllt",qOther:"Andere (auf Anfrage)",qH:"Großes Projekt?",qL:"Für ein Hotel, ein Büro oder eine Serie erstellen wir ein Angebot, mit dem Treiber, der zu deiner Steuerung passt.",qMsg:"",qProj:"Erzähle kurz vom Projekt (Menge, Steuerung wie Casambi oder DALI, bis wann benötigt)",qSend:"Angebot anfragen",qOk:"Danke. Deine Anfrage ist eingegangen. Wir nehmen Kontakt mit dir auf.",
 faqH:"Häufige Fragen.",
 faq:[["Kann ich als Privatperson bestellen?","Ja, über deinen Lichtfachhändler. Er bestellt bei uns."],["Was brauche ich zum Bestellen?","Eine Handelsregisternummer, oder eine USt-IdNr. außerhalb der Niederlande."],["Wie schnell liefert ihr?","Ab Lager. Die Lieferzeit steht bei jeder Ausführung."],["Was kostet der Versand?","Er kommt zum Preis hinzu. "+X("Die Tarife pro Land folgen.")],["Kann ich auf Rechnung zahlen?","Ja, nach Anfrage. "+X("Die Bedingungen folgen.")],["Wer liefert?","Ledlabel."]],
 made:"Entworfen und entwickelt in den Niederlanden.",own:"Refit gehört zu Ledlabel.",
@@ -555,7 +557,7 @@ howN:"Renseignez vos coordonnées et envoyez votre commande. Nous la confirmons 
 teH:"Caractéristiques techniques.",teL:"Avec les documents à télécharger.",
 spec:[["Raccordement","E27"],["Finition","Argent"],["Couleur du câble","Blanc ou noir"],["Longueur du câble","2 m ou 5 m, autres longueurs sur demande"],["Certification","CE"],["Globe en verre","En option, "+X("Ø 95 mm")],["Couleur de lumière",X("2700 K, 3000 K ou 4000 K")],["Puissance","Trois niveaux, "+X("valeurs à venir")],["Drivers",X("À venir")],["Durée de vie",X("À venir")],["Garantie",X("À venir")]],
 dl:["Fiche produit","Plan coté","Notice de montage",["Fichiers Dialux","Sur demande"]],soon:"à venir",
-qCfgH:"Votre sélection",qWish:"votre souhait",qNone:"non renseigné",qOther:"Autre (sur demande)",qH:"Grand projet ?",qL:"Pour un hôtel, un bureau ou une série, nous établissons un devis, avec le driver adapté à votre système de commande.",qMsg:"",qProj:"Parlez-nous brièvement du projet (quantité, commande comme Casambi ou DALI, échéance)",qSend:"Demander un devis",qOk:"Merci. Votre demande nous est bien parvenue. Nous vous contactons.",
+qCfgH:"Votre sélection",qEdit:"Modifier la sélection",qWish:"votre souhait",qNone:"non renseigné",qOther:"Autre (sur demande)",qH:"Grand projet ?",qL:"Pour un hôtel, un bureau ou une série, nous établissons un devis, avec le driver adapté à votre système de commande.",qMsg:"",qProj:"Parlez-nous brièvement du projet (quantité, commande comme Casambi ou DALI, échéance)",qSend:"Demander un devis",qOk:"Merci. Votre demande nous est bien parvenue. Nous vous contactons.",
 faqH:"Questions fréquentes.",
 faq:[["Puis-je commander en tant que particulier ?","Oui, par l'intermédiaire de votre spécialiste en éclairage. Il commande chez nous."],["De quoi ai-je besoin pour commander ?","D'un numéro d'entreprise, ou d'un numéro de TVA hors des Pays-Bas."],["Quel est votre délai de livraison ?","Depuis le stock. Le délai est indiqué pour chaque version."],["Combien coûte l'expédition ?","Elle s'ajoute au prix. "+X("Les tarifs par pays suivront.")],["Puis-je payer sur facture ?","Oui, sur demande. "+X("Les conditions suivront.")],["Qui livre ?","Ledlabel."]],
 made:"Conçu et développé aux Pays-Bas.",own:"Refit fait partie de Ledlabel.",
@@ -592,7 +594,7 @@ howN:"Compila i tuoi dati e invia l'ordine. Lo confermiamo via e-mail, con il pr
 teH:"Dati tecnici.",teL:"Con i documenti da scaricare.",
 spec:[["Attacco","E27"],["Finitura","Argento"],["Colore del cavo","Bianco o nero"],["Lunghezza del cavo","2 m o 5 m, altre lunghezze su richiesta"],["Certificazione","CE"],["Globo in vetro","Opzionale, "+X("Ø 95 mm")],["Colore della luce",X("2700 K, 3000 K o 4000 K")],["Potenza","Tre livelli, "+X("valori in arrivo")],["Driver",X("In arrivo")],["Durata",X("In arrivo")],["Garanzia",X("In arrivo")]],
 dl:["Scheda prodotto","Disegno quotato","Istruzioni di montaggio",["File Dialux","Su richiesta"]],soon:"in arrivo",
-qCfgH:"Le tue scelte",qWish:"il tuo desiderio",qNone:"non compilato",qOther:"Altro (su richiesta)",qH:"Grande progetto?",qL:"Per un hotel, un ufficio o una serie prepariamo un preventivo, con il driver adatto al tuo sistema di controllo.",qMsg:"",qProj:"Raccontaci brevemente il progetto (quantità, controllo come Casambi o DALI, quando serve)",qSend:"Richiedi un preventivo",qOk:"Grazie. La tua richiesta è arrivata. Ti contatteremo.",
+qCfgH:"Le tue scelte",qEdit:"Modifica le scelte",qWish:"il tuo desiderio",qNone:"non compilato",qOther:"Altro (su richiesta)",qH:"Grande progetto?",qL:"Per un hotel, un ufficio o una serie prepariamo un preventivo, con il driver adatto al tuo sistema di controllo.",qMsg:"",qProj:"Raccontaci brevemente il progetto (quantità, controllo come Casambi o DALI, quando serve)",qSend:"Richiedi un preventivo",qOk:"Grazie. La tua richiesta è arrivata. Ti contatteremo.",
 faqH:"Domande frequenti.",
 faq:[["Posso ordinare come privato?","Sì, tramite il tuo specialista dell'illuminazione. Lui ordina da noi."],["Che cosa mi serve per ordinare?","Un numero di registro delle imprese, oppure una partita IVA fuori dai Paesi Bassi."],["Quanto velocemente consegnate?","Da magazzino. Il tempo di consegna è indicato per ogni versione."],["Quanto costa la spedizione?","Si aggiunge al prezzo. "+X("Le tariffe per paese seguiranno.")],["Posso pagare con fattura?","Sì, su richiesta. "+X("Le condizioni seguiranno.")],["Chi consegna?","Ledlabel."]],
 made:"Progettato e sviluppato nei Paesi Bassi.",own:"Refit fa parte di Ledlabel.",
@@ -629,7 +631,7 @@ howN:"Rellena tus datos y envía el pedido. Lo confirmamos por correo, con el pr
 teH:"Datos técnicos.",teL:"Con los documentos para descargar.",
 spec:[["Conexión","E27"],["Acabado","Plateado"],["Color del cable","Blanco o negro"],["Longitud del cable","2 m o 5 m, otras longitudes bajo petición"],["Certificación","CE"],["Globo de vidrio","Opcional, "+X("Ø 95 mm")],["Color de la luz",X("2700 K, 3000 K o 4000 K")],["Potencia","Tres niveles, "+X("valores pendientes")],["Drivers",X("Pendiente")],["Vida útil",X("Pendiente")],["Garantía",X("Pendiente")]],
 dl:["Ficha de producto","Plano acotado","Instrucciones de montaje",["Archivos Dialux","Bajo petición"]],soon:"pendiente",
-qCfgH:"Tu selección",qWish:"tu deseo",qNone:"sin rellenar",qOther:"Otro (a consultar)",qH:"¿Proyecto grande?",qL:"Para un hotel, una oficina o una serie preparamos un presupuesto, con el driver que encaje con tu sistema de control.",qMsg:"",qProj:"Cuéntanos brevemente el proyecto (cantidad, control como Casambi o DALI, cuándo se necesita)",qSend:"Solicitar presupuesto",qOk:"Gracias. Hemos recibido tu solicitud. Nos pondremos en contacto contigo.",
+qCfgH:"Tu selección",qEdit:"Cambiar selección",qWish:"tu deseo",qNone:"sin rellenar",qOther:"Otro (a consultar)",qH:"¿Proyecto grande?",qL:"Para un hotel, una oficina o una serie preparamos un presupuesto, con el driver que encaje con tu sistema de control.",qMsg:"",qProj:"Cuéntanos brevemente el proyecto (cantidad, control como Casambi o DALI, cuándo se necesita)",qSend:"Solicitar presupuesto",qOk:"Gracias. Hemos recibido tu solicitud. Nos pondremos en contacto contigo.",
 faqH:"Preguntas frecuentes.",
 faq:[["¿Puedo pedir como particular?","Sí, a través de tu especialista en iluminación. Él nos hace el pedido."],["¿Qué necesito para pedir?","Un número de registro mercantil, o un número de IVA fuera de los Países Bajos."],["¿Con qué rapidez entregáis?","Desde stock. El plazo de entrega figura en cada versión."],["¿Cuánto cuesta el envío?","Se suma al precio. "+X("Las tarifas por país llegarán más adelante.")],["¿Puedo pagar con factura?","Sí, bajo petición. "+X("Las condiciones llegarán más adelante.")],["¿Quién entrega?","Ledlabel."]],
 made:"Diseñado y desarrollado en los Países Bajos.",own:"Refit forma parte de Ledlabel.",
@@ -666,7 +668,7 @@ howN:"Wpisz swoje dane i wyślij zamówienie. Potwierdzimy je e-mailem, z ostate
 teH:"Dane techniczne.",teL:"Z dokumentami do pobrania.",
 spec:[["Przyłącze","E27"],["Wykończenie","Srebrne"],["Kolor kabla","Biały lub czarny"],["Długość kabla","2 m lub 5 m, inne długości na zapytanie"],["Certyfikat","CE"],["Szklana kula","Opcjonalnie, "+X("Ø 95 mm")],["Barwa światła",X("2700 K, 3000 K lub 4000 K")],["Moc","Trzy poziomy, "+X("wartości wkrótce")],["Zasilacze",X("Wkrótce")],["Żywotność",X("Wkrótce")],["Gwarancja",X("Wkrótce")]],
 dl:["Karta produktu","Rysunek wymiarowy","Instrukcja montażu",["Pliki Dialux","Na zapytanie"]],soon:"wkrótce",
-qCfgH:"Twój wybór",qWish:"Twoje życzenie",qNone:"nie wypełniono",qOther:"Inne (na zapytanie)",qH:"Duży projekt?",qL:"Dla hotelu, biura lub serii przygotowujemy ofertę, z zasilaczem dopasowanym do Twojego systemu sterowania.",qMsg:"",qProj:"Opisz krótko projekt (ilość, sterowanie, np. Casambi lub DALI, na kiedy)",qSend:"Zapytaj o ofertę",qOk:"Dziękujemy. Twoje zapytanie dotarło do nas. Skontaktujemy się z Tobą.",
+qCfgH:"Twój wybór",qEdit:"Zmień wybór",qWish:"Twoje życzenie",qNone:"nie wypełniono",qOther:"Inne (na zapytanie)",qH:"Duży projekt?",qL:"Dla hotelu, biura lub serii przygotowujemy ofertę, z zasilaczem dopasowanym do Twojego systemu sterowania.",qMsg:"",qProj:"Opisz krótko projekt (ilość, sterowanie, np. Casambi lub DALI, na kiedy)",qSend:"Zapytaj o ofertę",qOk:"Dziękujemy. Twoje zapytanie dotarło do nas. Skontaktujemy się z Tobą.",
 faqH:"Najczęstsze pytania.",
 faq:[["Czy mogę zamówić jako osoba prywatna?","Tak, przez swojego specjalistę od oświetlenia. On zamawia u nas."],["Co jest potrzebne do zamówienia?","Numer rejestrowy firmy lub numer VAT spoza Holandii."],["Jak szybko dostarczacie?","Z magazynu. Czas dostawy jest podany przy każdej wersji."],["Ile kosztuje wysyłka?","Jest doliczana do ceny. "+X("Stawki dla poszczególnych krajów podamy wkrótce.")],["Czy mogę zapłacić fakturą?","Tak, na zapytanie. "+X("Warunki podamy wkrótce.")],["Kto dostarcza?","Ledlabel."]],
 made:"Zaprojektowano i opracowano w Holandii.",own:"Refit jest częścią Ledlabel.",
@@ -817,7 +819,7 @@ function cfgVal(k,f){
 function renderQcfg(){
   const box=document.getElementById("qcfg");S.qx=S.qx||{};
   const std=GROUPS.filter(g=>!isOther(g[0])).map(g=>t(g[1])+": "+cfgVal(g[0])).join(" · ");
-  box.innerHTML=`<div class="qs"><b>${t("qCfgH")}</b><span>${std}${std?" · ":""}${t("lQty").replace(/\s*\(.*\)/,"")}: ${S.qty}</span></div>`+
+  box.innerHTML=`<div class="qs"><b>${t("qCfgH")} <a class="qe" href="#samenstellen">${t("qEdit")}</a></b><span>${std}${std?" · ":""}${t("lQty").replace(/\s*\(.*\)/,"")}: ${S.qty}</span></div>`+
     GROUPS.filter(g=>isOther(g[0])).map(g=>`<label><span>${t(g[1])} (${t("qWish")})</span><input name="cfg_${g[0]}" value="${(S.qx[g[0]]||"").replace(/"/g,"&quot;")}"></label>`).join("");
 }
 document.getElementById("qcfg").addEventListener("input",e=>{if(e.target.name&&e.target.name.startsWith("cfg_")){S.qx=S.qx||{};S.qx[e.target.name.slice(4)]=e.target.value}});
@@ -904,7 +906,7 @@ document.getElementById("qf").addEventListener("submit",async e=>{
   }catch(err){show("fErr")}
   btn.disabled=false;
 });
-document.addEventListener("click",e=>{if(e.target.closest('a[href="#offerte"]'))document.getElementById("qf").style.display=""});
+document.addEventListener("click",e=>{if(e.target.closest('a[href="#offerte"]')){document.getElementById("qf").style.display="";document.querySelector(".quote").classList.add("open")}});
 /* the logo goes to the very top of the page; other links on the page are set straight once more after lazy images have loaded */
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute("href");
   if(h==="#top"){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});return}
