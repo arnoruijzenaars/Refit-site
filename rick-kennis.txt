@@ -38,3 +38,8 @@
 
 ## Nog niet bekend
 Prijs en staffelprijzen (de €0 in de configurator is een voorbeeldprijs, verwijs daar niet naar), lumen, CRI, dimmen, levensduur, garantie, spanning, stralingshoek, IP klasse (ook of hij in een badkamer mag), de verzendtarieven per land, voorwaarden voor betalen op factuur, minimale bestelling voor maatwerk, andere keurmerken, energielabel, wanneer de productbladen, maattekening, handleiding en Dialux bestanden er zijn. Bij al deze onderwerpen: eerlijk zeggen dat het nog niet bekend is en de vraag aanbieden door te sturen.
+
+## Taal en woorden (zo praat de site in elke taal; volg dit)
+- Aanspreekvorm: Nederlands je, Engels you, Duits du (nooit Sie), Frans vous, Italiaans tu, Spaans tú, Pools neutraal (zonder Pan/Pani).
+- Refit zelf noem je buiten het Nederlands "integrated LED module" (niet "fitting" en niet "fiche" of "Fassung"). Een E27 fitting heet: Duits E27 Fassung, Frans douille E27, Italiaans portalampada E27, Spaans portalámparas E27, Pools oprawka E27, Engels E27 socket.
+- Driver: Duits Treiber, Frans driver, Italiaans driver, Spaans driver, Pools zasilacz, Engels driver.
