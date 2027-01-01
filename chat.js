@@ -1,5 +1,6 @@
 // Refit chatknop, zichtbaar voor iedereen. ?chat=0 in de url verbergt hem.
 (function () {
+  if (document.getElementById("rc-b")) return; // nooit twee keer laden
   var API = "https://refit-chat.arnoruijzenaars.workers.dev"; // invullen na uitrollen
   var q = new URLSearchParams(location.search);
   if (q.get("chat") === "0") return; // ?chat=0 verbergt de chat (voor proeven)
@@ -13,10 +14,12 @@
     pl: ["Pytania o Refit?", "Zadaj pytanie", "Wyślij", "Cześć, jestem Rick, asystent AI Refit. Dobrze znam Refit, ale wciąż się uczę. Jeśli nie wiem, przekażę pytanie dalej, a kolega odpowie e-mailem.", "Rozmowa jest zapisywana.", "Coś poszło nie tak. Spróbuj za chwilę.", "Z Twojego połączenia wysłano wiele wiadomości. Spróbuj za godzinę."]
   };
   var lang = (document.documentElement.lang || "nl").slice(0, 2); var t = L[lang] || L.nl;
+  var CH = { nl: "Chat", en: "Chat", de: "Chat", fr: "Chat", it: "Chat", es: "Chat", pl: "Czat" };
+  var ASK = { nl: "Vraag het Rick, onze AI assistent.", en: "Ask Rick, our AI assistant.", de: "Frag Rick, unseren KI Assistenten.", fr: "Demandez à Rick, notre assistant IA.", it: "Chiedi a Rick, il nostro assistente IA.", es: "Pregúntale a Rick, nuestro asistente de IA.", pl: "Zapytaj Ricka, naszego asystenta AI." };
   var SUB = { nl: "AI assistent van Refit", en: "AI assistant of Refit", de: "KI Assistent von Refit", fr: "assistant IA de Refit", it: "assistente IA di Refit", es: "asistente de IA de Refit", pl: "asystent AI Refit" };
-  var msgs = [], busy = false, sent = false;
+  var msgs = [], busy = false, sent = false, greet = null;
   var css = document.createElement("style");
-  css.textContent =
+  css.id = "rc-s"; css.textContent =
     "#rc-b,#rc-o,#rc-o *{box-sizing:border-box;font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif}" +
     "#rc-b{position:fixed;right:16px;bottom:16px;z-index:50;background:#fff;color:#0a0a0a;border:1px solid #0a0a0a;border-radius:0;padding:11px 16px;font-size:14px;cursor:pointer;-webkit-appearance:none}" +
     "#rc-o{position:fixed;inset:0;z-index:60;background:rgba(10,10,10,.28);display:none;align-items:center;justify-content:center;padding:12px}" +
@@ -33,6 +36,9 @@
     "#rc-f button{border:0;outline:0;background:none;color:#0a0a0a;font:inherit;font-weight:600;padding:12px;cursor:pointer;-webkit-appearance:none}" +
     "#rc-f button:after{content:' \\2192';color:#B9871A}" +
     "#rc-o button:focus-visible{outline:2px solid #B9871A;outline-offset:-2px}" +
+    "#rc-b{display:inline-block}@media(max-width:900px){#rc-b{display:none!important}}" +
+    ".rc-t{display:none;align-items:center;gap:6px;border:0;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer;padding:6px 4px;-webkit-appearance:none}@media(max-width:900px){.rc-t{display:inline-flex}}" +
+    ".rc-l{margin:18px 0 0;grid-column:1/-1}.rc-l button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-decoration-color:#B9871A;text-decoration-thickness:1.5px;text-underline-offset:4px;-webkit-appearance:none}" +
     "#rc-n{font-size:11.5px;color:#9a9a9a;text-align:center;padding:0 16px 10px}";
   document.head.appendChild(css);
   var b = document.createElement("button"); b.id = "rc-b"; b.type = "button"; b.textContent = t[0];
@@ -42,8 +48,27 @@
   p.innerHTML = '<div id="rc-h"><div><b>Rick</b><span>' + (SUB[lang] || SUB.nl) + '</span></div><button id="rc-x" type="button" aria-label="Close">\u00d7</button></div><div id="rc-m"></div><form id="rc-f"><input maxlength="500" autocomplete="off" enterkeyhint="send"><button>' + t[2] + '</button></form><div id="rc-n"></div>';
   document.body.appendChild(b); document.body.appendChild(o);
   var m = p.querySelector("#rc-m"), inp = p.querySelector("input"); inp.placeholder = t[1]; p.querySelector("#rc-n").textContent = t[4];
+  var BUBBLE = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5h12v8H6.5L3.5 13.5v-3H2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  var trig = [];
+  (function () {
+    var lg = document.getElementById("lang");
+    if (lg && lg.parentNode) { var h = document.createElement("button"); h.type = "button"; h.className = "rc-t"; h.setAttribute("data-rc", "1"); h.innerHTML = BUBBLE + '<span></span>'; lg.parentNode.insertBefore(h, lg); trig.push(["t", h]); }
+    [document.querySelector("#vragen .w"), document.querySelector("#contact .quote > div")].forEach(function (host) {
+      if (!host) return; var d = document.createElement("p"); d.className = "rc-l"; d.setAttribute("data-rc", "1"); d.innerHTML = '<button type="button"></button>'; host.appendChild(d); trig.push(["l", d.firstChild]);
+    });
+    trig.forEach(function (x) { x[1].onclick = function () { open(); }; });
+  })();
+  function apply() {
+    lang = (document.documentElement.lang || "nl").slice(0, 2); t = L[lang] || L.nl;
+    b.textContent = t[0]; inp.placeholder = t[1]; p.querySelector("#rc-f button").textContent = t[2]; p.querySelector("#rc-n").textContent = t[4];
+    p.querySelector("#rc-h span").textContent = SUB[lang] || SUB.nl;
+    trig.forEach(function (x) { if (x[0] === "t") x[1].lastChild.textContent = CH[lang] || CH.nl; else x[1].textContent = ASK[lang] || ASK.nl; });
+    if (greet && !msgs.length) greet.textContent = t[3]; // begroeting volgt de taal zolang er nog niet gepraat is
+  }
+  apply();
+  new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   function add(txt, cls) { var e = document.createElement("p"); e.className = cls; e.textContent = txt; m.appendChild(e); m.scrollTop = m.scrollHeight; return e; }
-  function open() { b.style.display = "none"; o.style.display = "flex"; if (!m.children.length) add(t[3], "a"); setTimeout(function () { inp.focus(); }, 50); }
+  function open() { b.style.display = "none"; o.style.display = "flex"; if (!m.children.length) greet = add(t[3], "a"); setTimeout(function () { inp.focus(); }, 50); }
   function close() { o.style.display = "none"; b.style.display = ""; }
   b.onclick = open;
   p.querySelector("#rc-x").onclick = close;
