@@ -78,7 +78,7 @@
     e.preventDefault(); var v = inp.value.trim(); if (!v || busy) return; inp.value = ""; busy = true;
     add(v, "u"); msgs.push({ role: "user", content: v });
     var w = add("\u2026", "a w");
-    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs }) })
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs, lang: lang }) })
       .then(function (r) { if (r.status === 429) { var e = new Error("limit"); e.limit = 1; throw e; } return r.json(); })
       .then(function (d) { if (!d.reply) throw 0; msgs.push({ role: "assistant", content: d.reply }); w.className = "a"; w.textContent = d.reply; })
       .catch(function (err) { msgs.pop(); w.className = "a"; w.textContent = err && err.limit ? t[6] : t[5]; })
