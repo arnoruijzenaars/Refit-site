@@ -171,7 +171,7 @@ h2{font-size:clamp(30px,4.4vw,60px);font-weight:500;letter-spacing:-.04em;line-h
 .how ol{list-style:none;counter-reset:s}
 .how li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;padding:10px 0;border-top:1px solid var(--rule);font-size:15px}
 .how li::before{content:counter(s);color:var(--ochre);font-variant-numeric:tabular-nums}
-@media(max-width:900px){.cfg{grid-template-columns:1fr}.view{display:grid;grid-template-rows:auto minmax(0,1fr)}.view .pic{grid-area:2/1;--pb:0px}.view .pic svg{overflow:visible;clip-path:inset(0 -400px -100px -400px)}.vtog{grid-area:1/1;padding:6px;gap:4px}.vtog button{flex:1 1 auto;min-height:34px;padding:3px 2px;font-size:11px;letter-spacing:-.01em}.view{position:sticky;top:64px;z-index:10;background:var(--paper);box-shadow:-8px 0 0 var(--paper),8px 0 0 var(--paper);height:clamp(340px,54vh,470px)}.view .meta{display:none}.row{grid-template-columns:1fr;gap:10px}.row h3{padding-top:0}}
+@media(max-width:900px){.cfg{grid-template-columns:1fr}.view{display:grid;grid-template-rows:auto minmax(0,1fr)}.view .pic{grid-area:2/1;--pb:0px}.view .pic svg{overflow:visible;clip-path:inset(0 -400px -100px -400px)}.vtog{grid-area:1/1;padding:6px;gap:4px}.vtog button{flex:1 1 auto;min-height:34px;padding:3px 2px;font-size:11px;letter-spacing:-.01em}.view{position:sticky;top:64px;z-index:10;background:var(--paper);box-shadow:-8px 0 0 var(--paper),8px 0 0 var(--paper);height:clamp(290px,40vh,340px)}.view .meta{display:none}.row{grid-template-columns:1fr;gap:10px}.row h3{padding-top:0}}
 
 /* trust */
 .three{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(36px,5vw,72px);border-top:1px solid var(--rule-strong)}
@@ -737,19 +737,21 @@ function setPic(html,sig){
     setTimeout(()=>old.forEach(o=>o.remove()),1300);
   }
 }
+matchMedia("(max-width:900px)").addEventListener("change",()=>{try{drawView()}catch(e){}});
 function drawView(){
   uid=100;
   /* render of Erwin's 3D file: img/r-<kleur>-<los|bol>.webp, 8 px per mm, 1.9 svg units per mm; the cable continues upward from a 4 px strip */
   /* "Anders" (other, on request) keeps showing the last standard choice */
   const E=k=>S[k]==="A"?((S.last||{})[k]||{color:"B",bulb:"N",k:"27",lm:"2"}[k]):S[k];
-  const drop={2:110,5:150,X:190}[S.cable],c=E("color")==="W"?"wit":"zwart",b=E("bulb")==="G"?"bol":"los",top=drop-19;
+  const ph=matchMedia("(max-width:900px)").matches,VB=ph?"0 0 400 450":"0 0 400 560";
+  const drop=(ph?{2:64,5:96,X:128}:{2:110,5:150,X:190})[S.cable],c=E("color")==="W"?"wit":"zwart",b=E("bulb")==="G"?"bol":"los",top=drop-19;
   const pic=document.getElementById("pic");
-  const sig=[S.view,S.light,c,S.cable,b].join();
+  const sig=[S.view,S.light,c,S.cable,b,ph].join();
   pic.classList.toggle("dim",S.light==="on");
   const u=S.view==="under"?"-onder":"";
   const cable=(f)=>`<image href="img/r-${c}-kabel.png" x="193.8" y="-800" width="12.4" height="${top+801}" preserveAspectRatio="none"${f?` filter="url(#${f})"`:""}/>`;
   if(S.light!=="on"){
-    setPic(`<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${cable()}<image href="img/l-${c}-${b}${u}.webp" x="90.75" y="${top}" width="218.5" height="324.9"/></svg>`,sig);
+    setPic(`<svg viewBox="${VB}" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${cable()}<image href="img/l-${c}-${b}${u}.webp" x="90.75" y="${top}" width="218.5" height="324.9"/></svg>`,sig);
     return;
   }
   /* light on: the same render, cut out (img/l-*.webp) on a dusk background, with glow drawn on top. Source of the light in image px (8 px per mm), see LIGHT. */
@@ -791,7 +793,7 @@ function drawView(){
     d+=rg("disc",X,Y,R*1.35*(.85+.15*F),[[0,"#fff",1],[.37,P.d1,.95],[.7,P.d2,.6],[1,P.d2,0]]);
     g=`<rect x="-200" y="-100" width="800" height="760" fill="url(#halo)"${ms}/>`+cable("dm")+img+` filter="url(#dm)"/>`+`<rect x="0" y="0" width="400" height="560" fill="url(#disc)" opacity="${.6+.4*F}"${ms}/>`;
   }
-  setPic(`<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><defs>${d}</defs>${g}</svg>`,sig);
+  setPic(`<svg viewBox="${VB}" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><defs>${d}</defs>${g}</svg>`,sig);
 }
 
 const t=k=>{const v=T[S.lang][k];return v!==undefined?v:(T.en[k]!==undefined?T.en[k]:T.nl[k])};
