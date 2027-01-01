@@ -433,6 +433,11 @@ body.bar .proof{display:none}
 <div class="buybar" id="buybar"><div><span data-t="lUnit">Za sztukę, netto</span><b class="num" id="barUnit"><span class="ex" title="voorbeeld / example">€ 0,00</span></b><span id="barTotal">Razem netto <span class="ex" title="voorbeeld / example">€ 0,00</span></span></div><button type="button" class="btn" id="barBuy" data-t="order">Zamów</button><a class="btn" id="barQuote" href="#offerte" data-t="quote" style="display: none;">Zapytaj o ofertę</a></div>
 
 <script>
+/* after a reload the page starts at the top (Safari otherwise restores an old scroll position and can land far down); a link with #anchor keeps its anchor */
+try{history.scrollRestoration="manual"}catch(e){}
+if(!location.hash){const top=()=>window.scrollTo(0,0);top();addEventListener("load",()=>{top();setTimeout(top,250)});addEventListener("pageshow",e=>{if(e.persisted)top()})}
+</script>
+<script>
 const X=s=>'<span class="ex" title="voorbeeld / example">'+s+'</span>';
 const T={
 nl:{
