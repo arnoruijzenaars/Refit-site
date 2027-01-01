@@ -433,9 +433,16 @@ body.bar .proof{display:none}
 <div class="buybar" id="buybar"><div><span data-t="lUnit">Pro Stück, zzgl. MwSt.</span><b class="num" id="barUnit"><span class="ex" title="voorbeeld / example">€ 0,00</span></b><span id="barTotal">Gesamt zzgl. MwSt. <span class="ex" title="voorbeeld / example">€ 0,00</span></span></div><button type="button" class="btn" id="barBuy" data-t="order">Bestellen</button><a class="btn" id="barQuote" href="#offerte" data-t="quote" style="display: none;">Angebot anfragen</a></div>
 
 <script>
-/* after a reload the page starts at the top (Safari otherwise restores an old scroll position and can land far down); a link with #anchor keeps its anchor */
+/* after a reload the page starts at the top. iOS Safari otherwise restores an old scroll position (with html{scroll-behavior:smooth} it even glides down), so: no restoration, jump (not glide) to the top while the page loads, stop as soon as the visitor touches the page. A link with #anchor keeps its anchor. */
 try{history.scrollRestoration="manual"}catch(e){}
-if(!location.hash){const top=()=>window.scrollTo(0,0);top();addEventListener("load",()=>{top();setTimeout(top,250)});addEventListener("pageshow",e=>{if(e.persisted)top()})}
+if(!location.hash){
+  const de=document.documentElement;let on=true;
+  const top=()=>{if(!on||(window.scrollY||de.scrollTop)===0)return;de.style.scrollBehavior="auto";window.scrollTo(0,0);de.scrollTop=0;document.body&&(document.body.scrollTop=0);requestAnimationFrame(()=>{de.style.scrollBehavior=""})};
+  const stop=()=>{on=false};["touchstart","wheel","keydown","mousedown"].forEach(t=>addEventListener(t,stop,{passive:true,once:true}));
+  top();document.addEventListener("DOMContentLoaded",top);
+  addEventListener("load",()=>{top();[100,300,700,1500].forEach(t=>setTimeout(top,t));setTimeout(stop,2000)});
+  addEventListener("pageshow",e=>{on=true;top();if(e.persisted)setTimeout(stop,1500)});
+}
 </script>
 <script>
 const X=s=>'<span class="ex" title="voorbeeld / example">'+s+'</span>';
