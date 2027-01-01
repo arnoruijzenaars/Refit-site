@@ -159,6 +159,7 @@ h2{font-size:clamp(30px,4.4vw,60px);font-weight:500;letter-spacing:-.04em;line-h
 .step input{font:inherit;font-variant-numeric:tabular-nums;width:64px;height:40px;text-align:center;border:0;border-left:1px solid #bdbdbd;border-right:1px solid #bdbdbd;background:var(--paper);color:var(--ink);-moz-appearance:textfield}
 .step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none}
 .total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0 6px}
+.line.sum{border-top:1px solid var(--rule);margin-bottom:14px}
 .total b{white-space:nowrap;font-size:clamp(30px,3.4vw,44px);font-weight:500;letter-spacing:-.04em}
 .tag{display:inline-block;font-size:11px;border:1px dotted var(--ink);padding:1px 6px;margin-left:8px;vertical-align:middle;letter-spacing:0;font-weight:400}
 .order .acts{margin-top:18px}
@@ -168,7 +169,7 @@ h2{font-size:clamp(30px,4.4vw,60px);font-weight:500;letter-spacing:-.04em;line-h
 .how ol{list-style:none;counter-reset:s}
 .how li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;padding:10px 0;border-top:1px solid var(--rule);font-size:15px}
 .how li::before{content:counter(s);color:var(--ochre);font-variant-numeric:tabular-nums}
-@media(max-width:900px){.cfg{grid-template-columns:1fr}.view{display:grid;grid-template-rows:minmax(0,1fr) auto}.view .pic{grid-area:1/1;--pb:48px}.view .pic svg{overflow:visible;clip-path:inset(0 -400px -100px -400px)}.vtog{grid-area:1/1;align-self:end;justify-self:stretch;z-index:2;position:static;padding:0 8px 8px;border:0;gap:3px;flex-wrap:nowrap}.view .meta{grid-row:2}.vtog .lt1{margin-left:0}.vtog button{min-height:32px;padding:3px 0;font-size:10.5px;letter-spacing:-.01em;white-space:nowrap}.view{position:sticky;top:64px;z-index:10;background:var(--paper);height:clamp(340px,54vh,470px)}.view .meta{padding:8px 14px;font-size:12px}.row{grid-template-columns:1fr;gap:10px}.row h3{padding-top:0}}
+@media(max-width:900px){.cfg{grid-template-columns:1fr}.view{display:grid;grid-template-rows:minmax(0,1fr) auto}.view .pic{grid-area:1/1;--pb:48px}.view .pic svg{overflow:visible;clip-path:inset(0 -400px -100px -400px)}.vtog{grid-area:1/1;align-self:end;justify-self:stretch;z-index:2;position:static;padding:0 8px 8px;border:0;gap:3px;flex-wrap:nowrap}.view .meta{grid-row:2}.vtog .lt1{margin-left:0}.vtog button{min-height:32px;padding:3px 0;font-size:10.5px;letter-spacing:-.01em;white-space:nowrap}.view{position:sticky;top:64px;z-index:10;background:var(--paper);box-shadow:-8px 0 0 var(--paper),8px 0 0 var(--paper);height:clamp(340px,54vh,470px)}.view .meta{padding:8px 14px;font-size:12px}.row{grid-template-columns:1fr;gap:10px}.row h3{padding-top:0}}
 @media(max-width:380px){.vtog button{font-size:9.5px}}
 
 /* trust */
@@ -258,7 +259,10 @@ footer .cols{gap:32px}
 .buybar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--rule-strong);padding:12px 24px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:16px;transform:translateY(110%);transition:transform .2s}
 .buybar.on{transform:none}
 .buybar span{display:block;font-size:12px;color:var(--mute)}
-.buybar b{font-size:20px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+.buybar b{display:block;font-size:22px;line-height:1.2;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+.buybar span span{display:inline;font-size:inherit;color:inherit}
+.buybar b span{display:inline;font-size:inherit;color:var(--ink)}
+.buybar #barTotal{margin-top:2px;white-space:nowrap}
 body.bar .proof{display:none}
 }
 </style>
@@ -324,10 +328,10 @@ body.bar .proof{display:none}
         <div class="line"><span data-t="lArt">Article number</span><span class="code" id="art">ILP-B2N-L1-27</span></div>
         <div class="line"><span data-t="lStock">Delivery</span><span data-t="lStockV">From stock</span></div>
         <div class="line"><span data-t="lCert">Certification</span><span>CE</span></div>
-        <div class="line"><span><span data-t="lUnit">Per piece, excl. VAT</span><span class="tag" data-t="exTag">example price</span></span><span class="num" id="unit"><span class="ex" title="voorbeeld / example">€ 0.00</span></span></div>
         <div class="line"><label for="qty" style="color:var(--mute)" data-t="lQty">Quantity (minimum 10)</label>
           <span class="step"><button type="button" id="minus" aria-label="−">−</button><input id="qty" type="number" inputmode="numeric" min="10" step="1" value="10"><button type="button" id="plus" aria-label="+">+</button></span></div>
-        <div class="total"><span data-t="lTotal">Total excl. VAT and shipping</span><b class="num" id="total"><span class="ex" title="voorbeeld / example">€ 0.00</span></b></div>
+        <div class="total"><span><span data-t="lUnit">Per piece, excl. VAT</span><span class="tag" data-t="exTag">example price</span></span><b class="num" id="unit"><span class="ex" title="voorbeeld / example">€ 0.00</span></b></div>
+        <div class="line sum"><span data-t="lTotal">Total excl. VAT and shipping</span><span class="num" id="total"><span class="ex" title="voorbeeld / example">€ 0.00</span></span></div>
         <p class="small" style="margin-top:0" data-t="ship">Shipping is charged separately.</p>
         <div class="acts"><button type="button" class="btn" id="buy" data-t="order">Order</button><a class="btn o" href="#offerte" data-t="quote">Request a quote</a></div>
         <div class="how" id="how">
@@ -406,7 +410,7 @@ body.bar .proof{display:none}
     <div><h4 data-t="fo3">Ledlabel</h4><ul id="fo3l"><li>LedLabel B.V.</li><li>De Beverspijken 8-12</li><li>5221 ED 's-Hertogenbosch</li><li>+31 (0)73 5036215</li><li>CoC 66124301 · VAT NL856404809B01</li><li><a href="#contact">Contact</a></li><li><a href="#privacy">Privacy statement</a></li></ul></div>
   </div>
 </div></footer>
-<div class="buybar" id="buybar"><div><span data-t="lTotalS">Total excl. VAT</span><b class="num" id="barTotal"><span class="ex" title="voorbeeld / example">€ 0.00</span></b></div><button type="button" class="btn" id="barBuy" data-t="order">Order</button><a class="btn" id="barQuote" href="#offerte" data-t="quote" style="display: none;">Request a quote</a></div>
+<div class="buybar" id="buybar"><div><span data-t="lUnit">Per piece, excl. VAT</span><b class="num" id="barUnit"><span class="ex" title="voorbeeld / example">€ 0.00</span></b><span id="barTotal">Total excl. VAT <span class="ex" title="voorbeeld / example">€ 0.00</span></span></div><button type="button" class="btn" id="barBuy" data-t="order">Order</button><a class="btn" id="barQuote" href="#offerte" data-t="quote" style="display: none;">Request a quote</a></div>
 
 <script>
 const X=s=>'<span class="ex" title="voorbeeld / example">'+s+'</span>';
@@ -831,7 +835,7 @@ function render(){
   document.getElementById("unit").innerHTML=req?t("cReq"):X(eur(unit));
   document.getElementById("total").innerHTML=req?t("cReq"):X(eur(unit*S.qty));
   document.getElementById("buy").style.display=req?"none":"";
-  document.getElementById("barTotal").innerHTML=req?t("cReq"):X(eur(unit*S.qty));
+  document.getElementById("barUnit").innerHTML=req?t("cReq"):X(eur(unit));document.getElementById("barTotal").innerHTML=req?"":t("lTotalS")+" "+X(eur(unit*S.qty));
   document.getElementById("barBuy").style.display=req?"none":"";
   document.getElementById("barQuote").style.display=req?"":"none";
   if(req)S.how=false;
