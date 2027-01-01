@@ -304,7 +304,7 @@ body.bar .proof{display:none}
   <h2 data-t="whyH">Pourquoi Refit.</h2>
   <div class="two">
     <div><img src="img/p10.jpg" alt="Graypants"><div class="n">1</div><h3 data-t="w1h">Durable</h3><p data-t="w1p">Remplacez votre douille E27 existante par le module LED intégré Refit. Vous gardez votre abat-jour, désormais avec une LED entièrement intégrée. Ou proposez Refit en option avec votre collection de luminaires, pour les grands projets qui demandent de la LED intégrée.</p><p class="small" data-t="w1s"></p></div>
-    <div><img src="img/p16.jpg" alt="Ay Illuminate"><div class="n">2</div><h3 data-t="w2h">Prêt pour tous les systèmes de commande</h3><p data-t="w2p">Avec le bon driver, Refit fonctionne avec la domotique et avec des systèmes comme Casambi et DALI.</p><p class="small" data-t="w2s"><span class="ex" title="voorbeeld / example">Le récapitulatif des drivers et des systèmes suivra.</span></p></div>
+    <div><img src="img/p16.jpg" alt="Ay Illuminate" style="object-position:50% 0"><div class="n">2</div><h3 data-t="w2h">Prêt pour tous les systèmes de commande</h3><p data-t="w2p">Avec le bon driver, Refit fonctionne avec la domotique et avec des systèmes comme Casambi et DALI.</p><p class="small" data-t="w2s"><span class="ex" title="voorbeeld / example">Le récapitulatif des drivers et des systèmes suivra.</span></p></div>
   </div>
 </div></section>
 
@@ -901,6 +901,12 @@ document.getElementById("qf").addEventListener("submit",async e=>{
   btn.disabled=false;
 });
 document.addEventListener("click",e=>{if(e.target.closest('a[href="#offerte"]'))document.getElementById("qf").style.display=""});
+/* the logo goes to the very top of the page; other links on the page are set straight once more after lazy images have loaded */
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute("href");
+  if(h==="#top"){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});return}
+  if(h==="#contact"||h.length<2)return;const el=document.querySelector(h);if(!el)return;
+  let y=null;const fix=()=>{const t=el.getBoundingClientRect().top,m=parseFloat(getComputedStyle(el).scrollMarginTop)||0;if(Math.abs(t-m)>8&&(y===null||Math.abs(window.scrollY-y)<4))el.scrollIntoView({block:"start"});y=window.scrollY};
+  setTimeout(()=>{y=window.scrollY;fix()},900);setTimeout(fix,1600)});
 /* a link to one of the info blocks (delivery, drivers, privacy) opens that block */
 const openInfo=h=>{const d=h&&h.length>1&&document.querySelector("#infoL details"+h);if(d)d.open=true;return d};
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a)openInfo(a.getAttribute("href"))});
