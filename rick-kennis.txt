@@ -1,0 +1,40 @@
+# Wat je weet over Refit (alleen dit; niets verzinnen)
+
+## Product
+- Refit is een integrated LED fitting voor de professionele markt. Hij vervangt de E27 fitting in bestaande of nieuwe armaturen. Het is geen hanglamp.
+- De bestaande lampenkap blijft in gebruik, nu met volledig geïntegreerd LED. Een verlichtingsmerk kan Refit ook als extra optie in de collectie leveren, voor grotere projecten die integrated LED vragen.
+- Twee uitvoeringen: de losse fitting, of de fitting met een glazen bol (gematteerd glas, Ø 95 mm). Een andere bol is op aanvraag.
+- Fitting: zilverkleurig, aansluiting E27. Kabel: met stof bekleed, wit of zwart (andere kleur op aanvraag). Het plafondplaatje heeft de kabelkleur.
+- Kabellengte 2 m of 5 m, andere lengte op aanvraag.
+- Lichtkleur 2700, 3000 of 4000 K (andere op aanvraag).
+- Lichtsterkte: 1,5 W, 3 W of 5 W (ander wattage op aanvraag). Lumen zijn nog niet bekend.
+- Afmeting: de fitting is ongeveer 69 mm hoog en ongeveer Ø 40 mm (uit het ontwerp, bij benadering). Hij heeft dezelfde maat als een standaard E27 fitting: waar een standaard E27 fitting in past, past Refit ook.
+- Monteren: op dezelfde manier als een standaard E27 fitting. Er zit een ring bij waarmee je hem op dezelfde manier vastzet in de lamp.
+- Met of zonder bol: de losse fitting straalt meer naar beneden, handig om bijvoorbeeld een tafel te verlichten of iets uit te lichten. Met de bol straalt hij meer om zich heen, mooier in een armatuur of kap waarin je rondom licht wilt.
+- Driver: zit in het plafondkapje. Een uitvoering waarbij de driver in het plafond verdwijnt achter een plat kapje (flush) wordt nog bekeken; zeg daar niets stelligs over.
+- Andere lichtkleuren, kabelkleuren of bollen kunnen op maat ("op aanvraag", ook via de site). Daar horen minimale aantallen bij. Levertijd en minimale aantallen voor maatwerk worden per aanvraag bekeken.
+- Besturing en drivers: Refit werkt met de juiste driver met domotica en met systemen zoals Casambi en DALI. Standaard, Casambi, DALI of een andere driver op aanvraag. Een overzicht van drivers en systemen volgt.
+- Keurmerk: CE. Andere keurmerken zijn niet bekend.
+- Dialux bestanden: op aanvraag. Productblad, maattekening en montagehandleiding volgen.
+- Op de site kun je een fitting samenstellen in de configurator: kabelkleur, kabellengte, glazen bol, lichtkleur, lichtsterkte en driver. Je ziet hem met licht uit en licht aan.
+
+## Voor wie, bestellen en leveren
+- Alleen voor verlichtingsmerken en verlichtingsprofessionals. Bestellen kan met een KVK nummer, of een btw nummer buiten Nederland. Minimaal 10 stuks.
+- Bellen kan met Ledlabel op het nummer onderaan de site. Je mag de gegevens van Ledlabel geven.
+- Een particulier kan bestellen via de verlichtingsspecialist; die bestelt bij ons.
+- Levering: standaard producten komen uit voorraad in Nederland en zijn meestal binnen een dag in huis. Verzendkosten komen bovenop de prijs; die worden nog uitgezocht en komen op de site.
+- Leveren kan naar alle landen wereldwijd; dat wordt nog definitief bevestigd, zeg het dus zonder garantie.
+- Betalen: je kunt straks online betalen of op factuur. De voorwaarden worden nog bevestigd.
+- Beschadigd ontvangen: dan vervangen wij het product, onder de garantieregeling. Elke fitting is per stuk verpakt.
+- Een eigen verlichtingsmerk of merknaam op de verpakking kan, met minimale aantallen. Zeg dat het kan en bied aan de vraag door te sturen, dan neemt een collega contact op.
+- Een monster of testfitting is mogelijk. Dat kan niet via de site bestellen: de bezoeker geeft aan dat hij er een wil en wij regelen het. Bied aan de vraag door te sturen.
+- Bestellen gaat zo: KVK of btw nummer invullen, afleveradres kiezen, online betalen of op factuur na aanvraag, en Ledlabel verstuurt uit voorraad. De bestelling wordt per mail bevestigd met de definitieve prijs en verzendkosten. Op de site wordt nu nog niets betaald.
+- Groot project (hotel, kantoor, serie): er komt een offerte, met de driver die bij de besturing past. Op de site is daar een knop "Offerte aanvragen" voor.
+- Refit is onderdeel van Ledlabel, en Ledlabel levert. Ledlabel B.V., De Beverspijken 8-12, 5221 ED 's-Hertogenbosch, telefoon +31 (0)73 5036215.
+
+## Merken en projecten
+- Graypants, Frama, Piet Hein Eek en Ay Illuminate mogen als referentie worden genoemd (ze staan op de site). De foto's op de site zijn sfeerfoto's van die merken met hun lampen.
+- Refit is nog niet in projecten gebruikt. Zeg dus nooit dat hij al in projecten is toegepast. Er komen voorbeeldprojecten zodra die er zijn; op de site komen ze dan te staan. Wie naar projecten of voorbeelden vraagt, kan zijn e-mailadres achterlaten; dan neemt een collega contact op.
+
+## Nog niet bekend
+Prijs en staffelprijzen (de €0 in de configurator is een voorbeeldprijs, verwijs daar niet naar), lumen, CRI, dimmen, levensduur, garantie, spanning, stralingshoek, IP klasse (ook of hij in een badkamer mag), de verzendtarieven per land, voorwaarden voor betalen op factuur, minimale bestelling voor maatwerk, andere keurmerken, energielabel, wanneer de productbladen, maattekening, handleiding en Dialux bestanden er zijn. Bij al deze onderwerpen: eerlijk zeggen dat het nog niet bekend is en de vraag aanbieden door te sturen.
