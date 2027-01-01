@@ -888,7 +888,7 @@ function orderData(f){
   const v=n=>f.elements[n].value.trim();
   return {access_key:ORDER_KEY,subject:"Refit bestelling: "+art+" x "+S.qty+" ("+v("company")+")",from_name:"Refit site",botcheck:f.elements.botcheck.checked||f.elements.botcheck.value?"1":"",
     Bedrijf:v("company"),"KVK / btw nummer":v("registration"),Contactpersoon:v("name"),email:v("email"),Telefoon:v("phone"),Afleveradres:v("street")+" "+v("nr")+", "+v("zip")+" "+v("city")+", "+v("country"),Opmerking:v("note"),
-    Artikelnummer:art,Bolletje:S.bulb==="G"?"met glazen bolletje":"zonder bolletje",Kleur:tn(S.color==="W"?"white":"black"),Kabel:S.cable+" m",Lichtkleur:S.k+"00 K",Lichtsterkte:["1,5 W","3 W","5 W"][+S.lm-1],Driver:tn(["d0","d1","d2","d3"][+S.drv]).replace(/<[^>]*>/g,""),
+    Artikelnummer:art,Lichtbol:S.bulb==="G"?"met lichtbol":"zonder lichtbol",Kleur:tn(S.color==="W"?"white":"black"),Kabel:S.cable+" m",Lichtkleur:S.k+"00 K",Lichtsterkte:["1,5 W","3 W","5 W"][+S.lm-1],Driver:tn(["d0","d1","d2","d3"][+S.drv]).replace(/<[^>]*>/g,""),
     Aantal:S.qty,"Prijs per stuk (ex btw, voorlopig)":eur(unit),"Totaal (ex btw, voorlopig)":eur(unit*S.qty),Taal:S.lang};
 }
 /* Dutch address: after postcode and house number, street and city are looked up at PDOK Locatieserver (public, no key). Only fills fields that are empty or that we filled ourselves; typing by hand always stays possible. */
