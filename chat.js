@@ -1,9 +1,8 @@
-// Refit chatknop. Laadt alleen als ?chat=1 in de url staat (proefstand) of CHAT_OPEN waar is.
+// Refit chatknop, zichtbaar voor iedereen. ?chat=0 in de url verbergt hem.
 (function () {
   var API = "https://refit-chat.arnoruijzenaars.workers.dev"; // invullen na uitrollen
   var q = new URLSearchParams(location.search);
-  if (q.get("chat") === "1") sessionStorage.setItem("refitchat", "1");
-  if (!sessionStorage.getItem("refitchat") && !window.CHAT_OPEN) return;
+  if (q.get("chat") === "0") return; // ?chat=0 verbergt de chat (voor proeven)
   var L = {
     nl: ["Vragen over Refit?", "Stel je vraag", "Verstuur", "Hoi, ik ben Rick, de AI assistent van Refit. Ik ken Refit goed, maar ben nog aan het leren. Weet ik het niet, dan stuur ik je vraag door en antwoordt een collega je per mail.", "Het gesprek wordt bewaard.", "Er ging iets mis. Probeer het zo nog eens.", "Er zijn veel berichten verstuurd vanaf jouw verbinding. Probeer het over een uur nog eens."],
     en: ["Questions about Refit?", "Ask your question", "Send", "Hi, I am Rick, the AI assistant of Refit. I know Refit well, but I am still learning. If I do not know, I will pass your question on and a colleague will answer you by email.", "The conversation is saved.", "Something went wrong. Please try again in a moment.", "Many messages were sent from your connection. Please try again in an hour."],
